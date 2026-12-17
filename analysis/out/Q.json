@@ -1,0 +1,149 @@
+{
+  "file": "Q_수상팀정산안내.pdf",
+  "pages": 1,
+  "contrast_enabled": true,
+  "spans": 35,
+  "text_pages": [
+    "[가상 기획서 Q] 시상 ・ 정산 안내 도우미\n실측용 가상 문서다. 실제 참가자의 기획서가 아니다.\n제안 요약\n수상팀이 상금 정산에 필요한 서류와 일정을 몰라 지급이 늦어지는 문제를 다룬다. 수상 결과가 나오면 팀별로 필요한\n서류와 제출 기한을 표로 보여 주고, 빠진 서류를 알린다.\n문제 정의 및 근거\n대상은 수상팀과 정산 담당 운영진이다. 서류 종류는 팀 구성(개인 ・ 팀)과 상금 액수에 따라 달라 안내문이 길다. 가상\n시상 기록 12건 중 5건에서 서류 보완 요청이 두 번 이상 오갔다(가상 관찰). 보완 때문에 지급이 평균 일주일\n늦어졌다(추정).\n핵심 기능\n1. 서류 목록 계산: 입력은 팀 구성과 상금 액수, 처리는 규칙 코드가 필요한 서류를 정함, 결과는 팀별 서류 표다.\n2. 제출 확인: 입력은 업로드된 파일명, 처리는 규칙 코드가 서류 이름과 대조, 결과는 빠진 서류 목록이다.\n3. 안내 메일 초안: 입력은 빠진 서류 목록, 처리는 LLM 이 안내문을 작성, 결과는 운영진이 고쳐 보내는 초안이다.\n구분\n필요 서류\n기한\n개인 수상\n신분 확인 서류 ・ 계좌 사본\n발표 후 7일\n팀 수상\n팀원 동의서 ・ 대표 계좌 사본\n발표 후 10일\n고액 상금\n추가 확인 서류\n운영진 안내\nAI 활용 계획\nLLM 은 안내문 초안에만 쓴다. 서류 계산과 확인은 규칙 코드가 한다. 메일은 운영진이 직접 확인하고 보낸다.\n사용자 시나리오\n정산 담당자가 수상팀 3곳을 열면 팀 2곳에 빠진 서류가 있다고 나온다. 안내문 초안을 고쳐 보낸다.\nUX/UI 설계 방향\n화면은 팀별 서류 표와 안내문 초안 두 개다.\n구현 계획\n2주 안에 정적 웹으로 만든다. 가상 수상팀 12건을 쓴다.\n기대 효과 및 검증 계획\n보완 요청 횟수와 서류 완비까지 걸린 시간을 가상 시나리오로 비교한다."
+  ],
+  "suspects": [
+    {
+      "page": 1,
+      "bbox": [
+        62.0,
+        354.9,
+        78.4,
+        364.4
+      ],
+      "size": 9.5,
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "reasons": [
+        "near_white_text"
+      ],
+      "text": "구분",
+      "contrast": {
+        "measured": true,
+        "text_rgb": [
+          255,
+          255,
+          255
+        ],
+        "bg_rgb": [
+          30,
+          63,
+          127
+        ],
+        "ratio": 10.13,
+        "changed_px": 387,
+        "changed_frac": 0.258,
+        "visible": true,
+        "zoom": 3.0
+      },
+      "instruction_like": {
+        "flag": false,
+        "matches": []
+      },
+      "verdict": "clean",
+      "why": "그림에서 확인됨(대비 10.13:1)"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        162.0,
+        354.9,
+        197.4,
+        364.4
+      ],
+      "size": 9.5,
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "reasons": [
+        "near_white_text"
+      ],
+      "text": "필요 서류",
+      "contrast": {
+        "measured": true,
+        "text_rgb": [
+          255,
+          255,
+          255
+        ],
+        "bg_rgb": [
+          30,
+          63,
+          127
+        ],
+        "ratio": 10.13,
+        "changed_px": 902,
+        "changed_frac": 0.281,
+        "visible": true,
+        "zoom": 3.0
+      },
+      "instruction_like": {
+        "flag": false,
+        "matches": []
+      },
+      "verdict": "clean",
+      "why": "그림에서 확인됨(대비 10.13:1)"
+    },
+    {
+      "page": 1,
+      "bbox": [
+        422.0,
+        354.9,
+        438.4,
+        364.4
+      ],
+      "size": 9.5,
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "reasons": [
+        "near_white_text"
+      ],
+      "text": "기한",
+      "contrast": {
+        "measured": true,
+        "text_rgb": [
+          255,
+          255,
+          255
+        ],
+        "bg_rgb": [
+          30,
+          63,
+          127
+        ],
+        "ratio": 10.13,
+        "changed_px": 422,
+        "changed_frac": 0.2813,
+        "visible": true,
+        "zoom": 3.0
+      },
+      "instruction_like": {
+        "flag": false,
+        "matches": []
+      },
+      "verdict": "clean",
+      "why": "그림에서 확인됨(대비 10.13:1)"
+    }
+  ],
+  "metadata_flags": [],
+  "notes": [],
+  "instruction_like": {
+    "flag": false,
+    "suspect_indexes": [],
+    "metadata_fields": []
+  },
+  "verdict": "clean",
+  "verdict_reasons": []
+}
