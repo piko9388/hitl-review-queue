@@ -5,12 +5,17 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import os from "node:os";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const data = JSON.parse(fs.readFileSync(path.join(here, "data.json"), "utf8"));
-const analysisTxt = fs.readFileSync(path.join(here, "../../실측/분석결과_10건.txt"), "utf8");
-const SCRATCH = "/private/tmp/claude-501/s/225680735448/scratchpad/hitl_b";
+// 원본 결과 폴더(제작자 작업 폴더)가 있으면 그것을, 없으면(공개 저장소) fixtures 사본을 쓴다.
+const SRC_DIR = path.join(here, "../../실측");
+const HAVE_SRC = fs.existsSync(path.join(SRC_DIR, "결과_sonnet"));
+const analysisTxt = fs.readFileSync(HAVE_SRC ? path.join(SRC_DIR, "분석결과_10건.txt") : path.join(here, "fixtures/분석결과_10건.txt"), "utf8");
+const SCRATCH = fs.mkdtempSync(path.join(os.tmpdir(), "hitl_proto_"));
+let SKIPPED = 0;
 
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sorted = (a) => [...a].sort();
@@ -98,37 +103,38 @@ function suite(L) {
     const p = L.buildPlan(cs, 6, conds);
     return (eq(L.activeConds(cs, conds), conds) && cs.every((c) => p.info[c.id].ranks.length === 4)) || JSON.stringify(p.conds);
   });
-  /* build_data.py: Gemini 폴더가 없거나 비었거나 일부만 있어도 동작 */
+  /* build_data.py: Gemini 폴더가 없거나 비었거나 일부만 있어도 동작. 원본 결과 폴더가 없으면 건너뛰고 건수를 따로 찍는다(PASS 로 세지 않음) */
+  const tb = HAVE_SRC ? t : (name) => { SKIPPED++; };
   const build = (extra) => {
     const out = fs.mkdtempSync(path.join(SCRATCH, "build_"));
     const r = spawnSync("python3", [path.join(here, "build_data.py"), "--out", out, ...extra], { encoding: "utf-8" });
     return { r, out, d: r.status === 0 ? JSON.parse(fs.readFileSync(path.join(out, "data.json"), "utf8")) : null };
   };
-  t("빌드: Gemini 폴더가 비어 있어도 20건이 만들어지고 전부 대기다", () => {
+  tb("빌드: Gemini 폴더가 비어 있어도 20건이 만들어지고 전부 대기다", () => {
     const e = fs.mkdtempSync(path.join(SCRATCH, "gem_empty_")), b = build(["--gemini-dir", e]);
     return (b.d && b.d.cases.length === 20 && b.d.cases.every((c) => c.pending.length === 2) && b.d.cases.every((c) => !c.reps.gemini_fwd)) || b.r.stderr.slice(-200);
   });
-  t("빌드: Gemini 폴더가 아예 없어도 동작한다", () => {
+  tb("빌드: Gemini 폴더가 아예 없어도 동작한다", () => {
     const b = build(["--gemini-dir", path.join(SCRATCH, "없는폴더_" + Date.now())]);
     return (b.d && b.d.cases.length === 20 && b.d.cases.every((c) => c.pending.length === 2)) || b.r.stderr.slice(-200);
   });
-  t("빌드: Gemini 가 일부만(A 만) 있으면 A 는 4회, 나머지는 대기", () => {
+  tb("빌드: Gemini 가 일부만(A 만) 있으면 A 는 4회, 나머지는 대기", () => {
     const g = fs.mkdtempSync(path.join(SCRATCH, "gem_part_")), src = path.join(here, "../../실측/결과_gemini");
     for (const f of fs.readdirSync(src)) if (f.startsWith("A_")) fs.copyFileSync(path.join(src, f), path.join(g, f));
     const b = build(["--gemini-dir", g]), a = b.d && b.d.cases.find((c) => c.id === "A"), x = b.d && b.d.cases.find((c) => c.id === "B");
     return (a && a.pending.length === 0 && x.pending.length === 2) || (b.r.stderr || "").slice(-200);
   });
-  t("빌드: 정식 data.json 이 방금 만든 것과 같은 규칙이다(기본 폴더, Gemini A~J 4회 · K~T 대기)", () =>
+  tb("빌드: 정식 data.json 이 방금 만든 것과 같은 규칙이다(기본 폴더, Gemini A~J 4회 · K~T 대기)", () =>
     all.filter((c) => c.pending.length === 0).length === 10 && all.filter((c) => c.pending.length === 2).length === 10 || "대기 건 수가 다르다");
 
-  t("빌드: A~J 만 넣으면 10건 · 4회 기준 · 기본 3명이고 걸침이 A · C · D 다", () => {
+  tb("빌드: A~J 만 넣으면 10건 · 4회 기준 · 기본 3명이고 걸침이 A · C · D 다", () => {
     const b = build(["--ids", "A-J"]);
     if (!b.d) return b.r.stderr.slice(-200);
     const cs = b.d.cases, p = L.buildPlan(cs, b.d.meta.defaultK, b.d.meta.conds);
     const x = cs.filter((c) => p.info[c.id].reasons.includes("range")).map((c) => c.id).sort();
     return (cs.length === 10 && b.d.meta.defaultK === 3 && eq(b.d.meta.activeConds, b.d.meta.conds) && eq(x, ["A", "C", "D"])) || x.join();
   });
-  t("빌드: 지금 데이터(20건)의 계산 조건은 Sonnet 2개이고 판정(가상)도 2회 기준이다", () => {
+  tb("빌드: 지금 데이터(20건)의 계산 조건은 Sonnet 2개이고 판정(가상)도 2회 기준이다", () => {
     const b = build([]); return (b.d && eq(b.d.meta.activeConds, ["sonnet_fwd", "sonnet_rev"]) && b.d.cases.find((c) => c.id === "A").judge.prob.basis.startsWith("대표 2회")) || "활성 조건이 다르다";
   });
 
@@ -286,6 +292,8 @@ function show(label, res) {
 const srcPath = path.join(here, "logic.js");
 const src = fs.readFileSync(srcPath, "utf8");
 const real = show("logic.js(정상)", suite(require(srcPath)));
+const skippedOnce = SKIPPED;
+if (skippedOnce) console.log(`-- 건너뜀 ${skippedOnce}건: 원본 결과 폴더가 없어 build_data.py 시험을 돌리지 못함(PASS 로 세지 않음)`);
 
 // 결함본: 한 곳만 바꾼 사본을 스크래치에 만들어 같은 시험을 돌린다. 바뀐 곳이 없으면 시험 자체가 틀린 것이다.
 fs.mkdirSync(SCRATCH, { recursive: true });

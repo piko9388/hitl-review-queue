@@ -11,7 +11,7 @@
 |---|---|
 | `index.html` · `app.js` · `logic.js` · `style.css` | 정적 웹 시제품. 계산(순위 범위 · 경계 판정 · 배정 상한 · 재계산)은 `logic.js` 가 브라우저에서 한다 |
 | `data.js` · `data.json` | 가상 기획서 20건과 LLM 채점 결과(제작자가 미리 돌린 값) |
-| `test_logic.mjs` | `node test_logic.mjs` 로 계산 규칙 시험(정상판과 결함본) |
+| `test_logic.mjs` · `fixtures/` | `node test_logic.mjs` 로 계산 규칙 시험(정상판과 결함본). 이 저장소에서는 `build_data.py` 시험 6건을 원본 폴더가 없어 건너뛰고, 그 건수를 따로 찍는다 |
 | `build_data.py` | 제작자 작업 폴더에서 `data.json` 을 만든 스크립트(이 저장소 안에서는 원본 결과 폴더가 없어 다시 돌지 않는다) |
 | `analysis/analyze.py` | PDF 의 보이지 않는 글자 · 채점자 겨냥 문장 탐지(PyMuPDF). 글자 속성으로 의심 스팬을 고르고, 글자를 뺀 배경 그림과 비교해 확정한다 |
 | `analysis/test_analyze.py` | 결함본 5건 · 오탐 유도 정상본 5건으로 시험 |
