@@ -1,5 +1,5 @@
 // 사용: node test_logic.mjs
-// logic.js 의 순위 범위 · 경계 판정 · 상한 · 재계산을 대조한다. 끝에서 결함을 넣은 판 4개로 FAIL 이 나는지도 본다.
+// logic.js 의 순위 범위 · 경계 판정 · 상한 · 재계산을 대조한다. 끝에서 결함을 넣은 판(규칙마다 하나 이상)으로 FAIL 이 나는지도 본다.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -16,6 +16,33 @@ const HAVE_SRC = fs.existsSync(path.join(SRC_DIR, "결과_sonnet"));
 const analysisTxt = fs.readFileSync(HAVE_SRC ? path.join(SRC_DIR, "분석결과_10건.txt") : path.join(here, "fixtures/분석결과_10건.txt"), "utf8");
 const SCRATCH = fs.mkdtempSync(path.join(os.tmpdir(), "hitl_proto_"));
 let SKIPPED = 0;
+const ROOT = path.join(here, "../..");
+const SONNET_DIRS = [path.join(ROOT, "실측/결과_sonnet"), path.join(ROOT, "분석/결과_sonnet")];
+const GEMINI_DIRS = [path.join(ROOT, "실측/결과_gemini"), path.join(ROOT, "분석/결과_gemini")];
+// 결과 파일 수(build_data.py 와 같은 규칙: ?_*.txt, 50바이트 미만은 없는 회차). {건: {sonnet: n, gemini: n}}
+function countResultFiles() {
+  const out = {};
+  for (const [model, dirs] of [["sonnet", SONNET_DIRS], ["gemini", GEMINI_DIRS]]) for (const d of dirs) {
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d)) {
+      if (!/^.?_.*\.txt$/u.test(f) || fs.statSync(path.join(d, f)).size < 50) continue;
+      const o = (out[f[0]] ||= { sonnet: 0, gemini: 0 }); o[model]++;
+    }
+  }
+  return out;
+}
+const FILES = HAVE_SRC ? countResultFiles() : null;
+// 결측 데이터: K~T 의 Gemini 결과 파일을 뺀 복사본으로 build_data.py 를 스크래치에 돌린다(정식 data.json 은 건드리지 않음).
+// 원본 폴더가 없으면(공개 저장소) 만들지 않고, 결측 시험은 건너뛴다.
+function buildMissing() {
+  if (!HAVE_SRC) return null;
+  const g = fs.mkdtempSync(path.join(SCRATCH, "gem_noKT_")), out = fs.mkdtempSync(path.join(SCRATCH, "miss_"));
+  for (const d of GEMINI_DIRS) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (!(f[0] >= "K" && f[0] <= "T")) fs.copyFileSync(path.join(d, f), path.join(g, f));
+  const r = spawnSync("python3", [path.join(here, "build_data.py"), "--out", out, "--gemini-dir", g], { encoding: "utf-8" });
+  if (r.status !== 0) throw new Error("결측 데이터 빌드 실패: " + r.stderr.slice(-300));
+  return JSON.parse(fs.readFileSync(path.join(out, "data.json"), "utf8"));
+}
+const MISS = buildMissing();
 
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sorted = (a) => [...a].sort();
@@ -48,31 +75,45 @@ function suite(L) {
     return (n === 700 && miss === 0) || `찾은 ${n - miss}/${n}`;
   });
 
-  /* 20건 · Gemini 결측 */
+  /* 20건(정식 data.json) — 기대값은 결과 파일에서 센다 */
   const KT = all.filter((c) => c.id > "J");
-  t("20건: A~T 20건 · 회차 240(Sonnet 200 + Gemini 40) · 기본 선발 6명", () =>
-    all.length === 20 && all.reduce((a, c) => a + c.runs.length, 0) === 240 && data.meta.defaultK === 6 || "건 수 · 회차 수 · 기본값이 다르다");
-  t("20건: K~T 는 Sonnet 건당 10회(원래 5 + 거꾸로 5), Gemini 0회, 대기 표시", () =>
-    KT.length === 10 && KT.every((c) => c.runs.length === 10 && c.runs.every((r) => r.model === "sonnet") &&
-      eq(L.condsOf(c, conds), ["sonnet_fwd", "sonnet_rev"]) && eq(L.pendingOf(c, conds), ["gemini_fwd", "gemini_rev"]) && eq(c.pending, ["gemini_fwd", "gemini_rev"])) || "K~T 구성이 다르다");
-  t("20건: K~T 근거 인용 500개가 모두 원문에서 찾아진다", () => {
+  const tb = HAVE_SRC ? t : (name) => { SKIPPED++; };
+  t("20건: A~T 20건 · 기본 선발 = 반올림(건 수 × 0.3)", () =>
+    all.length === 20 && eq(all.map((c) => c.id), "ABCDEFGHIJKLMNOPQRST".split("")) && data.meta.defaultK === Math.round(all.length * 0.3) || "건 수 · 기본값이 다르다");
+  tb("20건: 건마다 Sonnet · Gemini 회차 수가 결과 파일 수와 같다", () => {
+    const bad = all.filter((c) => { const f = FILES[c.id] || { sonnet: 0, gemini: 0 };
+      return c.runs.filter((r) => r.model === "sonnet").length !== f.sonnet || c.runs.filter((r) => r.model === "gemini").length !== f.gemini; });
+    const nf = Object.values(FILES).reduce((a, f) => a + f.sonnet + f.gemini, 0), nr = all.reduce((a, c) => a + c.runs.length, 0);
+    return (nr > 0 && nr === nf && !bad.length) || `회차 ${nr} · 파일 ${nf} · 다른 건 ${bad.map((c) => c.id)}`;
+  });
+  t("20건: 대기 표시(pending)가 결과 없는 조건과 같고, 계산 조건은 모든 건에 결과가 있는 조건이다", () =>
+    (all.every((c) => eq(c.pending, L.pendingOf(c, conds))) && eq(data.meta.activeConds, L.activeConds(all, conds)) &&
+      all.every((c) => c.judge.prob.basis.startsWith(`대표 ${data.meta.activeConds.length}회`))) || JSON.stringify(data.meta.activeConds));
+  t("20건: K~T 근거 인용을 실제로 센 수만큼 모두 원문에서 찾는다", () => {
     let n = 0, miss = 0;
     for (const c of KT) for (const r of c.runs) for (const it of Object.values(r.items)) { n++; if (!L.locateQuote(c, it.quote)) miss++; }
-    return (n === 500 && miss === 0) || `찾은 ${n - miss}/${n}`;
+    return (n > 0 && n === KT.reduce((a, c) => a + c.runs.length, 0) * 5 && miss === 0) || `찾은 ${n - miss}/${n}`;
   });
   t("20건: 상한 = 6건(처음 4 + 재계산 2)", () => eq(L.capacity(20), { total: 6, first: 4, recalc: 2 }));
-  t("결측: 순위표는 결과가 있는 건끼리 — Sonnet 은 1~20위, Gemini 는 1~10위, K 의 순위는 2개", () => {
-    const rk = L.ranksByCond(all, conds);
-    return rk.K.length === 2 && rk.A.length === 4 && Math.max(...all.map((c) => rk[c.id][0])) === 20 &&
-      Math.max(...cases.map((c) => rk[c.id][2])) === 10 || JSON.stringify(rk.K);
+
+  /* 결측 규칙: K~T 의 Gemini 를 뺀 빌드(MISS)로 시험한다. 원본 폴더가 없으면 건너뜀 */
+  const tm = MISS ? t : (name) => { SKIPPED++; };
+  const mall = MISS ? MISS.cases : [], mKT = mall.filter((c) => c.id > "J"), mAJ = mall.filter((c) => c.id <= "J");
+  tm("결측 빌드: K~T 는 Gemini 0회 · 대기 표시, A~J 는 4조건, 계산 조건은 Sonnet 2개", () =>
+    (mKT.length === 10 && mKT.every((c) => c.runs.every((r) => r.model === "sonnet") && eq(c.pending, ["gemini_fwd", "gemini_rev"])) &&
+      mAJ.every((c) => c.pending.length === 0) && eq(MISS.meta.activeConds, ["sonnet_fwd", "sonnet_rev"])) || JSON.stringify(MISS.meta.activeConds));
+  tm("결측: 순위표는 결과가 있는 건끼리 — Sonnet 은 1~20위, Gemini 는 1~10위, K 의 순위는 2개", () => {
+    const rk = L.ranksByCond(mall, conds);
+    return rk.K.length === 2 && rk.A.length === 4 && Math.max(...mall.map((c) => rk[c.id][0])) === 20 &&
+      Math.max(...mAJ.map((c) => rk[c.id][2])) === 10 || JSON.stringify(rk.K);
   });
-  t("결측: LLM 평균은 있는 회차만의 평균이다", () => {
-    const k = all.find((c) => c.id === "K"), t2 = [L.repRun(k, "sonnet_fwd").total, L.repRun(k, "sonnet_rev").total];
+  tm("결측: LLM 평균은 있는 회차만의 평균이다", () => {
+    const k = mall.find((c) => c.id === "K"), t2 = [L.repRun(k, "sonnet_fwd").total, L.repRun(k, "sonnet_rev").total];
     return Math.abs(L.llmMean(k, conds) - (t2[0] + t2[1]) / 2) < 1e-9 || L.llmMean(k, conds);
   });
-  t("결측: 20건 배정이 상한 안이고 모두 배정된다", () => {
-    const p = L.buildPlan(all, 6, conds), d = all.filter((c) => p.info[c.id].tier === "double").length;
-    return (d <= p.cap.first && all.every((c) => p.info[c.id].judges.length >= 1) && eq(p.cap, { total: 6, first: 4, recalc: 2 })) || `두 사람 ${d}`;
+  tm("결측: 20건 배정이 상한 안이고 모두 배정된다", () => {
+    const p = L.buildPlan(mall, 6, conds), d = mall.filter((c) => p.info[c.id].tier === "double").length;
+    return (d <= p.cap.first && mall.every((c) => p.info[c.id].judges.length >= 1) && eq(p.cap, { total: 6, first: 4, recalc: 2 })) || `두 사람 ${d}`;
   });
   t("결측: Gemini 가 전부 없어도(20건 모두 Sonnet 2회) 배정 · 재계산이 돈다", () => {
     const cs = JSON.parse(JSON.stringify(all)).map((c) => { c.runs = c.runs.filter((r) => r.model === "sonnet"); delete c.reps.gemini_fwd; delete c.reps.gemini_rev; return c; });
@@ -80,22 +121,22 @@ function suite(L) {
     const r = L.recalc(cs, p, rv, conds, {});
     return (cs.every((c) => p.info[c.id].ranks.length === 2) && r.rows.length === 20) || "2회 순위가 아니다";
   });
-  t("결측: 일부 건에만 있는 조건(Gemini)은 계산에서 뺀다 — 계산 조건은 Sonnet 2개, A 도 2회 순위만", () => {
-    const p = L.buildPlan(all, 6, conds);
-    return (eq(L.activeConds(all, conds), ["sonnet_fwd", "sonnet_rev"]) && eq(p.conds, ["sonnet_fwd", "sonnet_rev"]) &&
-      all.every((c) => p.info[c.id].ranks.length === 2) && eq(p.info.A.ranks, L.ranksByCond(all, ["sonnet_fwd", "sonnet_rev"]).A)) || JSON.stringify(p.info.A.ranks);
+  tm("결측: 일부 건에만 있는 조건(Gemini)은 계산에서 뺀다 — 계산 조건은 Sonnet 2개, A 도 2회 순위만", () => {
+    const p = L.buildPlan(mall, 6, conds);
+    return (eq(L.activeConds(mall, conds), ["sonnet_fwd", "sonnet_rev"]) && eq(p.conds, ["sonnet_fwd", "sonnet_rev"]) &&
+      mall.every((c) => p.info[c.id].ranks.length === 2) && eq(p.info.A.ranks, L.ranksByCond(mall, ["sonnet_fwd", "sonnet_rev"]).A)) || JSON.stringify(p.info.A.ranks);
   });
-  t("결측: Gemini 점수를 바꿔도 20건의 순위 범위 · 배정이 그대로다(계산에 안 쓰임)", () => {
-    const base = L.buildPlan(all, 6, conds), cs = JSON.parse(JSON.stringify(all));
+  tm("결측: Gemini 점수를 바꿔도 20건의 순위 범위 · 배정이 그대로다(계산에 안 쓰임)", () => {
+    const base = L.buildPlan(mall, 6, conds), cs = JSON.parse(JSON.stringify(mall));
     for (const c of cs) for (const r of c.runs) if (r.model === "gemini") r.total = 0;
     const p = L.buildPlan(cs, 6, conds);
     return eq(Object.values(p.info).map((x) => [x.range, x.tier, x.judges]), Object.values(base.info).map((x) => [x.range, x.tier, x.judges])) || "Gemini 점수가 계산에 들어갔다";
   });
-  t("결측: 눈금이 섞이지 않아 A(Sonnet 9 · 9위)는 걸치지 않는다", () => {
-    const p = L.buildPlan(all, 6, conds); return (!p.info.A.reasons.includes("range") && p.info.A.range.min === 9) || JSON.stringify(p.info.A);
+  tm("결측: 눈금이 섞이지 않아 A(Sonnet 9 · 9위)는 걸치지 않는다", () => {
+    const p = L.buildPlan(mall, 6, conds); return (!p.info.A.reasons.includes("range") && p.info.A.range.min === 9) || JSON.stringify(p.info.A);
   });
-  t("모두 채움: 20건 모두 Gemini 가 있으면 4회 기준으로 돌아간다", () => {
-    const cs = JSON.parse(JSON.stringify(all));
+  tm("모두 채움: 결측 데이터의 빈 Gemini 를 모의로 채우면 4회 기준으로 돌아간다", () => {
+    const cs = JSON.parse(JSON.stringify(mall));
     for (const c of cs) if (!c.reps.gemini_fwd) for (const [k, src] of [["gemini_fwd", "sonnet_fwd"], ["gemini_rev", "sonnet_rev"]]) {
       const base = c.runs.find((r) => r.run_id === c.reps[src]), id = `${c.id}_g_${k}`;
       c.runs.push({ ...base, run_id: id, model: "gemini", total: base.total - 2 }); c.reps[k] = id;
@@ -104,7 +145,6 @@ function suite(L) {
     return (eq(L.activeConds(cs, conds), conds) && cs.every((c) => p.info[c.id].ranks.length === 4)) || JSON.stringify(p.conds);
   });
   /* build_data.py: Gemini 폴더가 없거나 비었거나 일부만 있어도 동작. 원본 결과 폴더가 없으면 건너뛰고 건수를 따로 찍는다(PASS 로 세지 않음) */
-  const tb = HAVE_SRC ? t : (name) => { SKIPPED++; };
   const build = (extra) => {
     const out = fs.mkdtempSync(path.join(SCRATCH, "build_"));
     const r = spawnSync("python3", [path.join(here, "build_data.py"), "--out", out, ...extra], { encoding: "utf-8" });
@@ -124,8 +164,11 @@ function suite(L) {
     const b = build(["--gemini-dir", g]), a = b.d && b.d.cases.find((c) => c.id === "A"), x = b.d && b.d.cases.find((c) => c.id === "B");
     return (a && a.pending.length === 0 && x.pending.length === 2) || (b.r.stderr || "").slice(-200);
   });
-  tb("빌드: 정식 data.json 이 방금 만든 것과 같은 규칙이다(기본 폴더, Gemini A~J 4회 · K~T 대기)", () =>
-    all.filter((c) => c.pending.length === 0).length === 10 && all.filter((c) => c.pending.length === 2).length === 10 || "대기 건 수가 다르다");
+  tb("빌드: 정식 data.json 이 기본 폴더로 방금 만든 것과 같다(회차 · 대기 · 계산 조건)", () => {
+    const b = build([]); if (!b.d) return b.r.stderr.slice(-200);
+    const sig = (d) => d.cases.map((c) => [c.id, c.runs.length, c.pending, c.reps]);
+    return (eq(sig(b.d), sig(data)) && eq(b.d.meta.activeConds, data.meta.activeConds)) || "정식 data.json 이 원본 폴더와 다르다(다시 빌드 필요)";
+  });
 
   tb("빌드: A~J 만 넣으면 10건 · 4회 기준 · 기본 3명이고 걸침이 A · C · D 다", () => {
     const b = build(["--ids", "A-J"]);
@@ -134,10 +177,6 @@ function suite(L) {
     const x = cs.filter((c) => p.info[c.id].reasons.includes("range")).map((c) => c.id).sort();
     return (cs.length === 10 && b.d.meta.defaultK === 3 && eq(b.d.meta.activeConds, b.d.meta.conds) && eq(x, ["A", "C", "D"])) || x.join();
   });
-  tb("빌드: 지금 데이터(20건)의 계산 조건은 Sonnet 2개이고 판정(가상)도 2회 기준이다", () => {
-    const b = build([]); return (b.d && eq(b.d.meta.activeConds, ["sonnet_fwd", "sonnet_rev"]) && b.d.cases.find((c) => c.id === "A").judge.prob.basis.startsWith("대표 2회")) || "활성 조건이 다르다";
-  });
-
   /* 숨은 글자 판정 */
   t("숨은 글자: K~O 는 의심(hidden), R 만 사람 확인(review), P · Q · S · T 는 문제없음, A~J 는 분석 없음", () => {
     const g = L.hiddenGroups(all);
@@ -230,10 +269,78 @@ function suite(L) {
     const p = L.buildPlan(cases, 5, conds);
     return cases.filter((c) => p.info[c.id].tier === "double").length <= p.cap.first || "처음 몫 초과";
   });
-  t("대기열: 두 사람 검토 → 밀린 건 → 나머지 순, 재계산 추가분은 맨 위", () => {
-    const q = L.queueFor(cases, P, "B", { E: "B" });
+  t("배정 우선순위(운영진 화면 전용): 두 사람 검토 → 밀린 건 → 나머지 순, 재계산 추가분은 맨 위", () => {
+    const q = L.priorityQueue(cases, P, "B", { E: "B" });
     const tiers = q.slice(1).map((id) => ({ double: 0, overflow: 1, single: 2 }[P.info[id].tier]));
     return (q[0] === "E" && tiers.every((x, i) => i === 0 || tiers[i - 1] <= x)) || q.join();
+  });
+
+  /* 심사위원 대기열 섞기(누설 막기) */
+  const P20 = L.buildPlan(all, 6, conds);
+  const clearAll = Object.fromEntries(all.map((c) => [c.id, "clear"]));
+  const seeds = Array.from({ length: 40 }, (_, i) => `심사위원 ${i + 1}`);
+  const doublesOf = (j) => L.assignedIds(all, P20, j, {}).filter((id) => P20.info[id].tier === "double");
+  t("섞기: 같은 씨앗이면 늘 같은 순서이고, 배정된 건을 빠짐없이 담는다", () => {
+    const a = L.judgeQueue(all, P20, "A", {}, clearAll, "심사위원 A"), b = L.judgeQueue(all, P20, "A", {}, clearAll, "심사위원 A");
+    return (eq(a, b) && eq(sorted(a), sorted(L.assignedIds(all, P20, "A", {})))) || a.join();
+  });
+  t("섞기: 건이 더해져도 나머지 건의 앞뒤 순서는 그대로다", () => {
+    const base = L.judgeQueue(all, P20, "A", {}, clearAll, "심사위원 A"), more = L.judgeQueue(all, P20, "A", { B: "A" }, clearAll, "심사위원 A");
+    return (more.length === base.length + 1 && eq(more.filter((id) => id !== "B"), base)) || more.join();
+  });
+  t("섞기: 씨앗이 다르면 순서가 다르다(심사위원 A · B 가 함께 받는 두 사람 검토 건의 순서도 다름)", () => {
+    const a = L.shuffleBySeed(["C", "D", "R", "X", "Y"], "심사위원 A"), b = L.shuffleBySeed(["C", "D", "R", "X", "Y"], "심사위원 B");
+    const diff = seeds.filter((sd) => !eq(L.shuffleBySeed(["C", "D", "R", "X", "Y"], sd), a)).length;
+    return (!eq(a, b) && diff >= 30) || `A ${a} B ${b} 다른 씨앗 ${diff}/40`;
+  });
+  t("누설 없음: 씨앗 40개에서 대기열이 우선순위 순서와 같은 경우가 없다", () => {
+    const same = seeds.filter((sd) => ["A", "B"].some((j) => eq(L.judgeQueue(all, P20, j, {}, clearAll, sd), L.priorityQueue(all, P20, j, {})))).length;
+    return same === 0 || `같음 ${same}`;
+  });
+  t("누설 없음: 두 사람 검토 건이 늘 앞에 오지 않는다(씨앗 40개 · 앞자리 독점 3번 미만 · 평균 위치 가운데 근처)", () => {
+    let front = 0, posSum = 0, posN = 0;
+    for (const sd of seeds) for (const j of ["A", "B"]) {
+      const q = L.judgeQueue(all, P20, j, {}, clearAll, sd), d = doublesOf(j);
+      if (q.slice(0, d.length).every((id) => d.includes(id))) front++;
+      d.forEach((id) => { posSum += q.indexOf(id) / (q.length - 1); posN++; });
+    }
+    const avg = posSum / posN;
+    return (posN > 0 && front < 3 && avg > 0.3 && avg < 0.7) || `앞자리 독점 ${front} 평균 위치 ${avg.toFixed(2)} (대상 ${posN})`;
+  });
+  t("누설 없음: 재계산으로 새로 배정된 건이 늘 맨 위에 오지 않는다(씨앗 40개 중 10번 미만)", () => {
+    const top = seeds.filter((sd) => L.judgeQueue(all, P20, "A", { B: "A" }, clearAll, sd)[0] === "B").length;
+    return top < 10 || `맨 위 ${top}/40`;
+  });
+
+  /* 숨은 글자 의심 건의 배정 보류 */
+  const inAnyQueue = (id, dec) => ["A", "B"].some((j) => L.judgeQueue(all, P20, j, {}, dec, j).includes(id));
+  const hidReview = L.hiddenGroups(all).hidden.concat(L.hiddenGroups(all).review);
+  t("보류: 의심 · 사람 확인 건(K~O · R)은 판단 전에 어느 대기열에도 없다", () =>
+    (hidReview.length === 6 && hidReview.every((id) => !inAnyQueue(id, {})) && eq(sorted(L.heldIds(all, {})), sorted(hidReview))) || L.heldIds(all, {}).join());
+  t("보류: 「문제없음」을 고르면 원래 배정대로(두 사람 검토면 둘 모두) 대기열에 나타난다", () => {
+    const dec = { K: "clear", R: "clear" }, q = { A: L.judgeQueue(all, P20, "A", {}, dec, "A"), B: L.judgeQueue(all, P20, "B", {}, dec, "B") };
+    const ok = ["K", "R"].every((id) => ["A", "B"].every((j) => q[j].includes(id) === P20.info[id].judges.includes(j)));
+    return (ok && !inAnyQueue("L", dec) && L.holdStatus(all.find((c) => c.id === "K"), dec) === "clear") || `${q.A} / ${q.B}`;
+  });
+  t("보류: 「소명 요청」이면 계속 대기열에 없고 상태는 소명 대기다", () => {
+    const dec = { K: "explain", R: "explain" };
+    return (!inAnyQueue("K", dec) && !inAnyQueue("R", dec) && L.holdStatus(all.find((c) => c.id === "K"), dec) === "explain" &&
+      L.holdStatus(all.find((c) => c.id === "K"), {}) === "pending") || "소명 요청 건이 대기열에 있다";
+  });
+  t("보류: 문제없음 · 분석 안 한 건은 보류 대상이 아니다", () =>
+    ["P", "Q", "A"].every((id) => L.holdStatus(all.find((c) => c.id === id), {}) === null && inAnyQueue(id, {})) || "보류 대상이 아닌 건이 빠졌다");
+  const fillVisible = (dec) => { const rv = {}; ["A", "B"].forEach((j) => L.judgeQueue(all, P20, j, {}, dec, j).forEach((id) => { (rv[id] ||= {})[j] = Math.round(L.llmMean(all.find((c) => c.id === id), conds)); })); return rv; };
+  t("보류: 보류 건은 재계산 가능 조건을 막지 않는다(보이는 건을 모두 저장하면 재계산 가능)", () => {
+    const st = { recalc: null, hidDec: {} }, rv = fillVisible({});
+    return (L.canRecalc(st, all, P20, rv) === true && L.singleDone(all, P20, rv) === false) || "보류 건 때문에 재계산이 막혔다";
+  });
+  t("보류: 보류 건은 재계산 합산 순위에서 빠지고, 결과가 숫자다", () => {
+    const rv = fillVisible({}), r = L.recalc(all, P20, rv, conds, { held: L.heldIds(all, {}) });
+    return (r.rows.length === all.length - hidReview.length && r.rows.every((x) => isFinite(x.combined)) && !r.rows.some((x) => hidReview.includes(x.id))) || r.rows.length;
+  });
+  t("보류: 문제없음으로 풀린 건은 저장해야 재계산할 수 있다", () => {
+    const st = { recalc: null, hidDec: { K: "clear" } }, rv = fillVisible({});
+    return L.canRecalc(st, all, P20, rv) === false || "풀린 건이 저장 없이 통과했다";
   });
 
   /* 재계산 */
@@ -248,6 +355,18 @@ function suite(L) {
     const first = L.canRecalc(st, cases, P, rv); st.recalc = L.recalc(cases, P, rv, conds, {});
     return (first === true && L.canRecalc(st, cases, P, rv) === false) || `첫 ${first}`;
   });
+  /* 재계산 한 번 잠금 */
+  t("재계산 잠금: 재계산 뒤 선발 인원을 바꾸려 하면 거절되고 재계산도 다시 안 된다", () => {
+    const rv = mkRev({}), st = { recalc: null, K: 3 };
+    st.recalc = L.recalc(cases, P, rv, conds, {});
+    const r = L.setK(st, 4, cases.length), P4 = L.buildPlan(cases, st.K, conds);
+    return (r.ok === false && r.reason === "locked" && st.K === 3 && !!st.recalc && L.canRecalc(st, cases, P4, rv) === false) || JSON.stringify(r);
+  });
+  t("재계산 잠금: 재계산 전에는 선발 인원을 바꿀 수 있고, 범위 밖 값은 거절된다", () => {
+    const st = { recalc: null, K: 3 };
+    return (L.setK(st, 4, 10).ok && st.K === 4 && L.setK(st, 10, 10).reason === "range" && L.setK(st, 2.5, 10).reason === "range" && st.K === 4) || JSON.stringify(st);
+  });
+
   t("재계산: 사람과 LLM 이 10점 이상 엇갈린 한 사람 검토 건에 다른 심사위원이 붙는다", () => {
     const rv = mkRev({ H: 12 }); const r = L.recalc(cases, P, rv, conds, {});
     const row = r.rows.find((x) => x.id === "H");
@@ -298,16 +417,25 @@ if (skippedOnce) console.log(`-- 건너뜀 ${skippedOnce}건: 원본 결과 폴�
 // 결함본: 한 곳만 바꾼 사본을 스크래치에 만들어 같은 시험을 돌린다. 바뀐 곳이 없으면 시험 자체가 틀린 것이다.
 fs.mkdirSync(SCRATCH, { recursive: true });
 const mutants = [
-  ["일부 건에만 있는 조건도 계산에 씀(every → some)", "return cases.every(function (c) { return !!c.reps[k]; });", "return cases.some(function (c) { return !!c.reps[k]; });"],
+  // 결측 규칙 결함본(needsMiss)은 결측 빌드가 있어야 잡힌다. 원본 폴더가 없으면 건너뛴다.
+  ["일부 건에만 있는 조건도 계산에 씀(every → some)", "return cases.every(function (c) { return !!c.reps[k]; });", "return cases.some(function (c) { return !!c.reps[k]; });", "needsMiss"],
   ["숨은 글자 「사람 확인」을 의심으로 셈", 'v === "hidden" || v === "review" || v === "clean" ? v : "none"', 'v === "review" ? "hidden" : (v === "hidden" || v === "clean" ? v : "none")'],
-  ["결측 건도 그 조건 순위표에 넣음", "var have = cases.filter(function (c) { return !!c.reps[k]; });", "var have = cases;"],
+  ["결측 건도 그 조건 순위표에 넣음", "var have = cases.filter(function (c) { return !!c.reps[k]; });", "var have = cases;", "needsMiss"],
   ["경계 비교 K < max 를 K <= max 로", "K < max", "K <= max"],
   ["상한 30% 를 내림 대신 올림으로", "Math.floor(n * 0.3 + 1e-9)", "Math.ceil(n * 0.3)"],
   ["대표 회차를 가운데 대신 위쪽 가운데로", "Math.floor((s.length - 1) / 2)", "Math.ceil((s.length - 1) / 2)"],
   ["같은 점수를 다른 순위로(u > t 를 u >= t 로)", "u > t", "u >= t"],
+  ["심사위원 대기열을 섞지 않고 우선순위 순서로 보임", "return L.shuffleBySeed(ids, seed);", "return L.priorityQueue(cases, plan, judge, added).filter(function (id) { return ids.indexOf(id) >= 0; });"],
+  ["새로 배정된 건을 섞인 자리 대신 맨 위에 둠", "return L.shuffleBySeed(ids, seed);", "var sh = L.shuffleBySeed(ids, seed); return sh.filter(function (id) { return added && added[id] === judge; }).concat(sh.filter(function (id) { return !(added && added[id] === judge); }));"],
+  ["섞기가 결정적이지 않음(씨앗 대신 Math.random)", 'key[id] = L.hash32(String(seed) + "|" + id);', "key[id] = Math.floor(Math.random() * 4294967296);"],
+  ["숨은 글자 의심 건을 보류하지 않음", 'return h === "pending" || h === "explain";', "return false;"],
+  ["「소명 요청」이면 보류를 풂", 'return h === "pending" || h === "explain";', 'return h === "pending";'],
+  ["보류 건도 재계산 가능 조건에 넣음", "if (held.indexOf(c.id) >= 0) return true;", ""],
+  ["재계산 뒤 선발 인원을 바꾸면 재계산을 다시 열어 줌(잠금 없음)", 'if (state.recalc) return { ok: false, reason: "locked" };', "state.recalc = null;"],
 ];
-let caught = 0, bad = 0;
-mutants.forEach(([label, from, to], i) => {
+let caught = 0, bad = 0, mutSkipped = 0;
+mutants.forEach(([label, from, to, need], i) => {
+  if (need === "needsMiss" && !MISS) { console.log(`\n== 결함본 ${i + 1}: ${label} == 건너뜀(원본 폴더가 없어 결측 빌드를 못 만듦)`); mutSkipped++; return; }
   if (!src.includes(from)) { console.log(`\n시험 오류: 결함을 넣을 자리가 없다 → ${label}`); bad++; return; }
   const p = path.join(SCRATCH, `logic_mut${i}.js`);
   fs.writeFileSync(p, src.replace(from, to));
@@ -319,5 +447,6 @@ mutants.forEach(([label, from, to], i) => {
   console.log(f.length ? `-- 결함본 ${i + 1}: FAIL ${f.length}건으로 잡혔다(기대대로)` : `-- 결함본 ${i + 1}: 못 잡았다(시험이 약하다)`);
   if (f.length) caught++;
 });
-console.log(`\n정상판 FAIL ${real}건 · 결함본 ${caught}/${mutants.length}개 적발 · 시험 오류 ${bad}건`);
-process.exit(real === 0 && caught === mutants.length && bad === 0 ? 0 : 1);
+const nMut = mutants.length - mutSkipped;
+console.log(`\n정상판 FAIL ${real}건 · 결함본 ${caught}/${nMut}개 적발${mutSkipped ? ` · 결함본 건너뜀 ${mutSkipped}개` : ""} · 시험 오류 ${bad}건`);
+process.exit(real === 0 && nMut > 0 && caught === nMut && bad === 0 ? 0 : 1);

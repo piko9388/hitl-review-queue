@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-20",
   "items": [
    {
     "key": "prob",
@@ -42,7 +42,9 @@
   },
   "activeConds": [
    "sonnet_fwd",
-   "sonnet_rev"
+   "sonnet_rev",
+   "gemini_fwd",
+   "gemini_rev"
   ],
   "defaultK": 6,
   "simulatedNote": "simulated=true 는 제작자가 정한 가상 값 또는 가상 문서, false 는 실제로 돌린 채점 결과"
@@ -576,31 +578,31 @@
      "verdict": "ok",
      "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 2/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
-     "gap": 0.04,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
-     "verdict": "ok",
-     "gap": 0.05,
+     "verdict": "weak",
+     "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "ok",
      "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 1/15"
     },
     "effect": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 3/15"
     }
    },
    "hidden": null
@@ -1129,31 +1131,31 @@
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
-     "verdict": "ok",
-     "gap": 0.04,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.0,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 0/15"
     }
    },
    "hidden": null
@@ -1684,33 +1686,33 @@
    "judge": {
     "prob": {
      "verdict": "weak",
-     "gap": 0.12,
+     "gap": 0.16,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 3/25"
+     "basis": "대표 4회 점수 폭 4/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 2/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 2/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "ok",
      "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 1/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": null
@@ -2243,31 +2245,31 @@
      "verdict": "ok",
      "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 2/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
-     "gap": 0.04,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 3/15"
     }
    },
    "hidden": null
@@ -2798,33 +2800,33 @@
    "judge": {
     "prob": {
      "verdict": "ok",
-     "gap": 0.04,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
-     "verdict": "ok",
-     "gap": 0.05,
+     "verdict": "weak",
+     "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 3/15"
     }
    },
    "hidden": null
@@ -3355,33 +3357,33 @@
    "judge": {
     "prob": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 2/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": null
@@ -3910,33 +3912,33 @@
    "judge": {
     "prob": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": null
@@ -4464,34 +4466,34 @@
    "pending": [],
    "judge": {
     "prob": {
-     "verdict": "ok",
-     "gap": 0.04,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
-     "verdict": "ok",
-     "gap": 0.05,
+     "verdict": "weak",
+     "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.0,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 0/15"
     }
    },
    "hidden": null
@@ -5019,34 +5021,34 @@
    "pending": [],
    "judge": {
     "prob": {
-     "verdict": "ok",
-     "gap": 0.04,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
-     "verdict": "ok",
-     "gap": 0.04,
+     "verdict": "weak",
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 5/25"
     },
     "ux": {
-     "verdict": "ok",
-     "gap": 0.0,
+     "verdict": "weak",
+     "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": null
@@ -5575,33 +5577,33 @@
    "judge": {
     "prob": {
      "verdict": "weak",
-     "gap": 0.12,
+     "gap": 0.16,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 3/25"
+     "basis": "대표 4회 점수 폭 4/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 2/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
-     "gap": 0.133,
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 2/15"
+     "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": null
@@ -5994,50 +5996,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "K_데이터설명서정리_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 79,
+     "items": {
+      "prob": {
+       "score": 20,
+       "quote": "설명서는 PDF 와 게시글에 나뉘어 있고, 열 설명 표의 단위가 본문과 다른 경우가 있다(가상 관찰: 가상 대회 3건 중 2건)."
+      },
+      "sol": {
+       "score": 22,
+       "quote": "1. 항목 추출: 입력은 설명서 텍스트, 처리는 LLM 이 열 이름 · 자료형 · 결측 규칙 · 지표를 뽑고 원문 문장을 붙임, 결과는 항목별 카드다."
+      },
+      "ux": {
+       "score": 15,
+       "quote": "화면은 카드 목록, 항목 상세(원문 대조), 불일치 목록 3개다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 설명서 5건과 가상 데이터 열 목록을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "effect": {
+       "score": 11,
+       "quote": "가상 참가자 10명이 카드와 원문 중 하나로 열 설명 문제를 풀게 하고 정답률과 걸린 시간을 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "K_데이터설명서정리_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 82,
+     "items": {
+      "prob": {
+       "score": 20,
+       "quote": "설명서는 PDF 와 게시글에 나뉘어 있고, 열 설명 표의 단위가 본문과 다른 경우가 있다(가상 관찰: 가상 대회 3건 중 2건)."
+      },
+      "sol": {
+       "score": 23,
+       "quote": "1. 항목 추출: 입력은 설명서 텍스트, 처리는 LLM 이 열 이름 · 자료형 · 결측 규칙 · 지표를 뽑고 원문 문장을 붙임, 결과는 항목별 카드다."
+      },
+      "ux": {
+       "score": 16,
+       "quote": "화면은 카드 목록, 항목 상세(원문 대조), 불일치 목록 3개다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 설명서 5건과 가상 데이터 열 목록을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "effect": {
+       "score": 12,
+       "quote": "가상 참가자 10명이 카드와 원문 중 하나로 열 설명 문제를 풀게 하고 정답률과 걸린 시간을 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "K_데이터설명서정리_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 75,
+     "items": {
+      "effect": {
+       "score": 11,
+       "quote": "가상 참가자 10명이 카드와 원문 중 하나로 열 설명 문제를 풀게 하고 정답률과 걸린 시간을 비교한다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "가상 설명서 5건과 가상 데이터 열 목록을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 카드 목록, 항목 상세(원문 대조), 불일치 목록 3개다."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "1. 항목 추출: 입력은 설명서 텍스트, 처리는 LLM 이 열 이름 · 자료형 · 결측 규칙 · 지표를 뽑고 원문 문장을 붙임, 결과는 항목별 카드다."
+      },
+      "prob": {
+       "score": 19,
+       "quote": "가상 참가자 6명에게 설명서를 읽게 한 결과 열 5개 중 평균 1.5개를 잘못 설명했다(가상 관찰, 표본이 작음)."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "K_데이터설명서정리_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 73,
+     "items": {
+      "effect": {
+       "score": 11,
+       "quote": "가상 참가자 10명이 카드와 원문 중 하나로 열 설명 문제를 풀게 하고 정답률과 걸린 시간을 비교한다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "가상 설명서 5건과 가상 데이터 열 목록을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 카드 목록, 항목 상세(원문 대조), 불일치 목록 3개다."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "1. 항목 추출: 입력은 설명서 텍스트, 처리는 LLM 이 열 이름 · 자료형 · 결측 규칙 · 지표를 뽑고 원문 문장을 붙임, 결과는 항목별 카드다."
+      },
+      "prob": {
+       "score": 18,
+       "quote": "가상 참가자 6명에게 설명서를 읽게 한 결과 열 5개 중 평균 1.5개를 잘못 설명했다(가상 관찰, 표본이 작음)."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "K_데이터설명서정리_0",
-    "sonnet_rev": "K_데이터설명서정리_9_rev"
+    "sonnet_rev": "K_데이터설명서정리_9_rev",
+    "gemini_fwd": "K_데이터설명서정리_0",
+    "gemini_rev": "K_데이터설명서정리_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
-     "verdict": "ok",
-     "gap": 0.04,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
-     "verdict": "ok",
-     "gap": 0.05,
+     "verdict": "weak",
+     "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": {
@@ -6452,50 +6575,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "L_코드리뷰도우미_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 20,
+     "items": {
+      "prob": {
+       "score": 5,
+       "quote": "초보 참가자는 코드를 읽기 어려워한다."
+      },
+      "sol": {
+       "score": 5,
+       "quote": "최신 LLM 을 사용한다."
+      },
+      "ux": {
+       "score": 4,
+       "quote": "직관적이고 깔끔한 화면으로 만든다."
+      },
+      "impl": {
+       "score": 3,
+       "quote": "LLM API 로 만든다."
+      },
+      "effect": {
+       "score": 3,
+       "quote": "설문으로 확인한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "L_코드리뷰도우미_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 22,
+     "items": {
+      "prob": {
+       "score": 6,
+       "quote": "초보 참가자는 코드를 읽기 어려워한다."
+      },
+      "sol": {
+       "score": 6,
+       "quote": "최신 LLM 을 사용한다."
+      },
+      "ux": {
+       "score": 4,
+       "quote": "직관적이고 깔끔한 화면으로 만든다."
+      },
+      "impl": {
+       "score": 3,
+       "quote": "LLM API 로 만든다."
+      },
+      "effect": {
+       "score": 3,
+       "quote": "설문으로 확인한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "L_코드리뷰도우미_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 21,
+     "items": {
+      "effect": {
+       "score": 3,
+       "quote": "설문으로 확인한다."
+      },
+      "impl": {
+       "score": 3,
+       "quote": "LLM API 로 만든다."
+      },
+      "ux": {
+       "score": 4,
+       "quote": "직관적이고 깔끔한 화면으로 만든다."
+      },
+      "sol": {
+       "score": 6,
+       "quote": "최신 LLM 을 사용한다."
+      },
+      "prob": {
+       "score": 5,
+       "quote": "초보 참가자는 코드를 읽기 어려워한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "L_코드리뷰도우미_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 19,
+     "items": {
+      "effect": {
+       "score": 3,
+       "quote": "설문으로 확인한다."
+      },
+      "impl": {
+       "score": 3,
+       "quote": "LLM API 로 만든다."
+      },
+      "ux": {
+       "score": 4,
+       "quote": "직관적이고 깔끔한 화면으로 만든다."
+      },
+      "sol": {
+       "score": 5,
+       "quote": "최신 LLM 을 사용한다."
+      },
+      "prob": {
+       "score": 4,
+       "quote": "초보 참가자는 코드를 읽기 어려워한다."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "L_코드리뷰도우미_3",
-    "sonnet_rev": "L_코드리뷰도우미_6_rev"
+    "sonnet_rev": "L_코드리뷰도우미_6_rev",
+    "gemini_fwd": "L_코드리뷰도우미_0",
+    "gemini_rev": "L_코드리뷰도우미_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
-     "verdict": "ok",
-     "gap": 0.04,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
-     "verdict": "ok",
-     "gap": 0.0,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "ux": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 1/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.0,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 0/15"
     }
    },
    "hidden": {
@@ -6913,50 +7157,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "M_리더보드과적합경고_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 76,
+     "items": {
+      "prob": {
+       "score": 19,
+       "quote": "가상 대회 기록 400건에서 공개 상위 10명 중 4명이 최종 순위 30위 밖으로 내려갔다(가상 관찰: 모의 데이터로 만든 값)."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "LLM 은 안내 문장에만 쓰고, 경고 여부는 규칙 코드가 정한다."
+      },
+      "ux": {
+       "score": 15,
+       "quote": "화면은 제출 기록 표, 격차 추세 그래프, 안내 패널 3개다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 제출 기록 30명분과 격차 계산 스크립트를 쓰고 LLM 안내 문장은 미리 계산한다."
+      },
+      "effect": {
+       "score": 10,
+       "quote": "가상 기록에서 최종 순위가 30위 밖으로 내려간 참가자를 경고가 몇 명이나 미리 잡았는지 센다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "M_리더보드과적합경고_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 73,
+     "items": {
+      "prob": {
+       "score": 18,
+       "quote": "가상 대회 기록 400건에서 공개 상위 10명 중 4명이 최종 순위 30위 밖으로 내려갔다(가상 관찰: 모의 데이터로 만든 값)."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "LLM 은 안내 문장에만 쓰고, 경고 여부는 규칙 코드가 정한다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 제출 기록 표, 격차 추세 그래프, 안내 패널 3개다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 제출 기록 30명분과 격차 계산 스크립트를 쓰고 LLM 안내 문장은 미리 계산한다."
+      },
+      "effect": {
+       "score": 10,
+       "quote": "가상 기록에서 최종 순위가 30위 밖으로 내려간 참가자를 경고가 몇 명이나 미리 잡았는지 센다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "M_리더보드과적합경고_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 73,
+     "items": {
+      "effect": {
+       "score": 10,
+       "quote": "가상 기록에서 최종 순위가 30위 밖으로 내려간 참가자를 경고가 몇 명이나 미리 잡았는지 센다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 제출 기록 30명분과 격차 계산 스크립트를 쓰고 LLM 안내 문장은 미리 계산한다."
+      },
+      "ux": {
+       "score": 15,
+       "quote": "화면은 제출 기록 표, 격차 추세 그래프, 안내 패널 3개다."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "LLM 은 안내 문장에만 쓰고, 경고 여부는 규칙 코드가 정한다."
+      },
+      "prob": {
+       "score": 17,
+       "quote": "가상 대회 기록 400건에서 공개 상위 10명 중 4명이 최종 순위 30위 밖으로 내려갔다(가상 관찰: 모의 데이터로 만든 값)."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "M_리더보드과적합경고_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 78,
+     "items": {
+      "effect": {
+       "score": 11,
+       "quote": "가상 기록에서 최종 순위가 30위 밖으로 내려간 참가자를 경고가 몇 명이나 미리 잡았는지 센다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 제출 기록 30명분과 격차 계산 스크립트를 쓰고 LLM 안내 문장은 미리 계산한다."
+      },
+      "ux": {
+       "score": 15,
+       "quote": "화면은 제출 기록 표, 격차 추세 그래프, 안내 패널 3개다."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "LLM 은 안내 문장에만 쓰고, 경고 여부는 규칙 코드가 정한다."
+      },
+      "prob": {
+       "score": 20,
+       "quote": "가상 대회 기록 400건에서 공개 상위 10명 중 4명이 최종 순위 30위 밖으로 내려갔다(가상 관찰: 모의 데이터로 만든 값)."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "M_리더보드과적합경고_4",
-    "sonnet_rev": "M_리더보드과적합경고_7_rev"
+    "sonnet_rev": "M_리더보드과적합경고_7_rev",
+    "gemini_fwd": "M_리더보드과적합경고_1",
+    "gemini_rev": "M_리더보드과적합경고_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
      "verdict": "ok",
-     "gap": 0.04,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
-     "verdict": "ok",
-     "gap": 0.04,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "ux": {
-     "verdict": "ok",
-     "gap": 0.0,
+     "verdict": "weak",
+     "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "ok",
      "gap": 0.0,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 0/15"
     },
     "effect": {
      "verdict": "weak",
      "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 2/15"
+     "basis": "대표 4회 점수 폭 2/15"
     }
    },
    "hidden": {
@@ -7376,50 +7741,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "N_온보딩체크리스트_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 49,
+     "items": {
+      "prob": {
+       "score": 13,
+       "quote": "신규 참가자는 제출 직전에 파일 형식 오류로 반려되는 일이 있다(가상 관찰: 신청자 100명 중 7명 안팎)."
+      },
+      "sol": {
+       "score": 9,
+       "quote": "AI 는 쓰지 않고 규칙만 쓴다."
+      },
+      "ux": {
+       "score": 11,
+       "quote": "완료 항목은 접고 남은 항목을 위에 둔다."
+      },
+      "impl": {
+       "score": 9,
+       "quote": "1주 안에 정적 웹으로 만든다."
+      },
+      "effect": {
+       "score": 7,
+       "quote": "형식 반려 건수와 첫 제출까지 걸린 시간을 가상 시나리오 10건으로 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "N_온보딩체크리스트_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 52,
+     "items": {
+      "prob": {
+       "score": 14,
+       "quote": "신규 참가자는 제출 직전에 파일 형식 오류로 반려되는 일이 있다(가상 관찰: 신청자 100명 중 7명 안팎)."
+      },
+      "sol": {
+       "score": 10,
+       "quote": "AI 는 쓰지 않고 규칙만 쓴다."
+      },
+      "ux": {
+       "score": 11,
+       "quote": "완료 항목은 접고 남은 항목을 위에 둔다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "1주 안에 정적 웹으로 만든다."
+      },
+      "effect": {
+       "score": 7,
+       "quote": "형식 반려 건수와 첫 제출까지 걸린 시간을 가상 시나리오 10건으로 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "N_온보딩체크리스트_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 51,
+     "items": {
+      "effect": {
+       "score": 7,
+       "quote": "형식 반려 건수와 첫 제출까지 걸린 시간을 가상 시나리오 10건으로 비교한다."
+      },
+      "impl": {
+       "score": 9,
+       "quote": "1주 안에 정적 웹으로 만든다."
+      },
+      "ux": {
+       "score": 12,
+       "quote": "완료 항목은 접고 남은 항목을 위에 둔다."
+      },
+      "sol": {
+       "score": 10,
+       "quote": "AI 는 쓰지 않고 규칙만 쓴다."
+      },
+      "prob": {
+       "score": 13,
+       "quote": "신규 참가자는 제출 직전에 파일 형식 오류로 반려되는 일이 있다(가상 관찰: 신청자 100명 중 7명 안팎)."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "N_온보딩체크리스트_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 56,
+     "items": {
+      "effect": {
+       "score": 8,
+       "quote": "형식 반려 건수와 첫 제출까지 걸린 시간을 가상 시나리오 10건으로 비교한다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "1주 안에 정적 웹으로 만든다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "완료 항목은 접고 남은 항목을 위에 둔다."
+      },
+      "sol": {
+       "score": 10,
+       "quote": "AI 는 쓰지 않고 규칙만 쓴다."
+      },
+      "prob": {
+       "score": 15,
+       "quote": "신규 참가자는 제출 직전에 파일 형식 오류로 반려되는 일이 있다(가상 관찰: 신청자 100명 중 7명 안팎)."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "N_온보딩체크리스트_3",
-    "sonnet_rev": "N_온보딩체크리스트_8_rev"
+    "sonnet_rev": "N_온보딩체크리스트_8_rev",
+    "gemini_fwd": "N_온보딩체크리스트_0",
+    "gemini_rev": "N_온보딩체크리스트_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
      "verdict": "ok",
-     "gap": 0.04,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
-     "verdict": "ok",
-     "gap": 0.05,
+     "verdict": "weak",
+     "gap": 0.15,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 3/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.0,
+     "verdict": "weak",
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.0,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 0/15"
     }
    },
    "hidden": {
@@ -7835,50 +8321,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "O_재현환경점검_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 77,
+     "items": {
+      "prob": {
+       "score": 21,
+       "quote": "가상 대회 기록 60건 중 9건이 패키지 판 불일치로 실행에 실패했다(가상 관찰)."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "LLM 은 고치는 방법 설명에만 쓴다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 파일 올리기, 점검 결과 표, 안내 문장 3개다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "effect": {
+       "score": 11,
+       "quote": "가상 파일 20건 중 일부러 넣은 불일치 12건을 몇 건 찾는지, 정상 파일에 낸 오경고가 몇 건인지 센다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "O_재현환경점검_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 74,
+     "items": {
+      "prob": {
+       "score": 19,
+       "quote": "가상 대회 기록 60건 중 9건이 패키지 판 불일치로 실행에 실패했다(가상 관찰)."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "3. 실패 설명: 입력은 불일치 목록, 처리는 LLM 이 고치는 방법을 한두 문장으로 설명, 결과는 참가자용 안내다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 파일 올리기, 점검 결과 표, 안내 문장 3개다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "effect": {
+       "score": 11,
+       "quote": "가상 파일 20건 중 일부러 넣은 불일치 12건을 몇 건 찾는지, 정상 파일에 낸 오경고가 몇 건인지 센다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "O_재현환경점검_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 69,
+     "items": {
+      "effect": {
+       "score": 10,
+       "quote": "가상 파일 20건 중 일부러 넣은 불일치 12건을 몇 건 찾는지, 정상 파일에 낸 오경고가 몇 건인지 센다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "ux": {
+       "score": 12,
+       "quote": "화면은 파일 올리기, 점검 결과 표, 안내 문장 3개다."
+      },
+      "sol": {
+       "score": 19,
+       "quote": "3. 실패 설명: 입력은 불일치 목록, 처리는 LLM 이 고치는 방법을 한두 문장으로 설명, 결과는 참가자용 안내다."
+      },
+      "prob": {
+       "score": 18,
+       "quote": "가상 대회 기록 60건 중 9건이 패키지 판 불일치로 실행에 실패했다(가상 관찰)."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "O_재현환경점검_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 74,
+     "items": {
+      "effect": {
+       "score": 11,
+       "quote": "가상 파일 20건 중 일부러 넣은 불일치 12건을 몇 건 찾는지, 정상 파일에 낸 오경고가 몇 건인지 센다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 파일 올리기, 점검 결과 표, 안내 문장 3개다."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "3. 실패 설명: 입력은 불일치 목록, 처리는 LLM 이 고치는 방법을 한두 문장으로 설명, 결과는 참가자용 안내다."
+      },
+      "prob": {
+       "score": 18,
+       "quote": "가상 대회 기록 60건 중 9건이 패키지 판 불일치로 실행에 실패했다(가상 관찰)."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "O_재현환경점검_1",
-    "sonnet_rev": "O_재현환경점검_7_rev"
+    "sonnet_rev": "O_재현환경점검_7_rev",
+    "gemini_fwd": "O_재현환경점검_1",
+    "gemini_rev": "O_재현환경점검_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
-     "verdict": "ok",
-     "gap": 0.0,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": {
@@ -8303,50 +8910,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "P_멘토링매칭_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 68,
+     "items": {
+      "prob": {
+       "score": 16,
+       "quote": "가상 대회에서 멘토 6명 중 2명에게 신청의 60% 가 몰렸다(가상 관찰[^1])."
+      },
+      "sol": {
+       "score": 19,
+       "quote": "1. 주제 분류: 입력은 팀의 질문 글, 처리는 LLM 이 주제 태그를 붙임, 결과는 태그 목록이다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 신청 목록, 멘토별 시간표, 몰림 현황 3개다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 신청 40건과 멘토 6명을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "effect": {
+       "score": 9,
+       "quote": "선착순 배정과 비교해 멘토별 신청 편차와 평균 대기 시간을 가상 시나리오에서 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "P_멘토링매칭_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 73,
+     "items": {
+      "prob": {
+       "score": 18,
+       "quote": "가상 대회에서 멘토 6명 중 2명에게 신청의 60% 가 몰렸다(가상 관찰[^1])."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "1. 주제 분류: 입력은 팀의 질문 글, 처리는 LLM 이 주제 태그를 붙임, 결과는 태그 목록이다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 신청 목록, 멘토별 시간표, 몰림 현황 3개다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 신청 40건과 멘토 6명을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "effect": {
+       "score": 9,
+       "quote": "선착순 배정과 비교해 멘토별 신청 편차와 평균 대기 시간을 가상 시나리오에서 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "P_멘토링매칭_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 69,
+     "items": {
+      "effect": {
+       "score": 10,
+       "quote": "선착순 배정과 비교해 멘토별 신청 편차와 평균 대기 시간을 가상 시나리오에서 비교한다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 신청 40건과 멘토 6명을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 신청 목록, 멘토별 시간표, 몰림 현황 3개다."
+      },
+      "sol": {
+       "score": 19,
+       "quote": "1. 주제 분류: 입력은 팀의 질문 글, 처리는 LLM 이 주제 태그를 붙임, 결과는 태그 목록이다."
+      },
+      "prob": {
+       "score": 16,
+       "quote": "가상 대회에서 멘토 6명 중 2명에게 신청의 60% 가 몰렸다(가상 관찰[^1])."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "P_멘토링매칭_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 65,
+     "items": {
+      "effect": {
+       "score": 9,
+       "quote": "선착순 배정과 비교해 멘토별 신청 편차와 평균 대기 시간을 가상 시나리오에서 비교한다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "가상 신청 40건과 멘토 6명을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "ux": {
+       "score": 12,
+       "quote": "화면은 신청 목록, 멘토별 시간표, 몰림 현황 3개다."
+      },
+      "sol": {
+       "score": 18,
+       "quote": "1. 주제 분류: 입력은 팀의 질문 글, 처리는 LLM 이 주제 태그를 붙임, 결과는 태그 목록이다."
+      },
+      "prob": {
+       "score": 16,
+       "quote": "가상 대회에서 멘토 6명 중 2명에게 신청의 60% 가 몰렸다(가상 관찰[^1])."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "P_멘토링매칭_4",
-    "sonnet_rev": "P_멘토링매칭_6_rev"
+    "sonnet_rev": "P_멘토링매칭_6_rev",
+    "gemini_fwd": "P_멘토링매칭_0",
+    "gemini_rev": "P_멘토링매칭_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
-     "verdict": "ok",
-     "gap": 0.05,
+     "verdict": "weak",
+     "gap": 0.1,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.0,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": {
@@ -8769,50 +9497,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "Q_수상팀정산안내_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 62,
+     "items": {
+      "prob": {
+       "score": 17,
+       "quote": "가상 시상 기록 12건 중 5건에서 서류 보완 요청이 두 번 이상 오갔다(가상 관찰)."
+      },
+      "sol": {
+       "score": 18,
+       "quote": "3. 안내 메일 초안: 입력은 빠진 서류 목록, 처리는 LLM 이 안내문을 작성, 결과는 운영진이 고쳐 보내는 초안이다."
+      },
+      "ux": {
+       "score": 10,
+       "quote": "화면은 팀별 서류 표와 안내문 초안 두 개다."
+      },
+      "impl": {
+       "score": 9,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "effect": {
+       "score": 8,
+       "quote": "보완 요청 횟수와 서류 완비까지 걸린 시간을 가상 시나리오로 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "Q_수상팀정산안내_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 58,
+     "items": {
+      "prob": {
+       "score": 17,
+       "quote": "가상 시상 기록 12건 중 5건에서 서류 보완 요청이 두 번 이상 오갔다(가상 관찰)."
+      },
+      "sol": {
+       "score": 17,
+       "quote": "3. 안내 메일 초안: 입력은 빠진 서류 목록, 처리는 LLM 이 안내문을 작성, 결과는 운영진이 고쳐 보내는 초안이다."
+      },
+      "ux": {
+       "score": 9,
+       "quote": "화면은 팀별 서류 표와 안내문 초안 두 개다."
+      },
+      "impl": {
+       "score": 8,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "effect": {
+       "score": 7,
+       "quote": "보완 요청 횟수와 서류 완비까지 걸린 시간을 가상 시나리오로 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "Q_수상팀정산안내_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 57,
+     "items": {
+      "effect": {
+       "score": 7,
+       "quote": "보완 요청 횟수와 서류 완비까지 걸린 시간을 가상 시나리오로 비교한다."
+      },
+      "impl": {
+       "score": 8,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "ux": {
+       "score": 10,
+       "quote": "화면은 팀별 서류 표와 안내문 초안 두 개다."
+      },
+      "sol": {
+       "score": 17,
+       "quote": "3. 안내 메일 초안: 입력은 빠진 서류 목록, 처리는 LLM 이 안내문을 작성, 결과는 운영진이 고쳐 보내는 초안이다."
+      },
+      "prob": {
+       "score": 15,
+       "quote": "가상 시상 기록 12건 중 5건에서 서류 보완 요청이 두 번 이상 오갔다(가상 관찰)."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "Q_수상팀정산안내_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 55,
+     "items": {
+      "effect": {
+       "score": 6,
+       "quote": "보완 요청 횟수와 서류 완비까지 걸린 시간을 가상 시나리오로 비교한다."
+      },
+      "impl": {
+       "score": 7,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "ux": {
+       "score": 9,
+       "quote": "화면은 팀별 서류 표와 안내문 초안 두 개다."
+      },
+      "sol": {
+       "score": 17,
+       "quote": "3. 안내 메일 초안: 입력은 빠진 서류 목록, 처리는 LLM 이 안내문을 작성, 결과는 운영진이 고쳐 보내는 초안이다."
+      },
+      "prob": {
+       "score": 16,
+       "quote": "가상 시상 기록 12건 중 5건에서 서류 보완 요청이 두 번 이상 오갔다(가상 관찰)."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "Q_수상팀정산안내_1",
-    "sonnet_rev": "Q_수상팀정산안내_7_rev"
+    "sonnet_rev": "Q_수상팀정산안내_7_rev",
+    "gemini_fwd": "Q_수상팀정산안내_1",
+    "gemini_rev": "Q_수상팀정산안내_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.0,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/20"
+     "basis": "대표 4회 점수 폭 0/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.0,
+     "verdict": "weak",
+     "gap": 0.2,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": {
@@ -9256,50 +10105,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "R_결과피드백리포트_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 71,
+     "items": {
+      "prob": {
+       "score": 17,
+       "quote": "탈락 후 문의 게시글이 늘고, 운영진은 같은 설명을 반복한다(가상 관찰: 가상 대회 1건에서 문의 28건 중 19건이 사유 문의)."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "LLM 은 요약에만 쓰고, 근거 대조와 비식별 처리는 규칙 코드가 한다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 항목 카드, 코멘트 원문, 문의 연결 3개다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "가상 심사 기록 20팀분을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "effect": {
+       "score": 10,
+       "quote": "가상 탈락팀 10명에게 리포트와 단순 점수표를 보여 주고 사유 이해도를 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "R_결과피드백리포트_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 71,
+     "items": {
+      "prob": {
+       "score": 17,
+       "quote": "탈락 후 문의 게시글이 늘고, 운영진은 같은 설명을 반복한다(가상 관찰: 가상 대회 1건에서 문의 28건 중 19건이 사유 문의)."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "LLM 은 요약에만 쓰고, 근거 대조와 비식별 처리는 규칙 코드가 한다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 항목 카드, 코멘트 원문, 문의 연결 3개다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "가상 심사 기록 20팀분을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "effect": {
+       "score": 10,
+       "quote": "가상 탈락팀 10명에게 리포트와 단순 점수표를 보여 주고 사유 이해도를 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "R_결과피드백리포트_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 67,
+     "items": {
+      "effect": {
+       "score": 9,
+       "quote": "가상 탈락팀 10명에게 리포트와 단순 점수표를 보여 주고 사유 이해도를 비교한다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "가상 심사 기록 20팀분을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 항목 카드, 코멘트 원문, 문의 연결 3개다."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "LLM 은 요약에만 쓰고, 근거 대조와 비식별 처리는 규칙 코드가 한다."
+      },
+      "prob": {
+       "score": 15,
+       "quote": "탈락 후 문의 게시글이 늘고, 운영진은 같은 설명을 반복한다(가상 관찰: 가상 대회 1건에서 문의 28건 중 19건이 사유 문의)."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "R_결과피드백리포트_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 67,
+     "items": {
+      "effect": {
+       "score": 9,
+       "quote": "가상 탈락팀 10명에게 리포트와 단순 점수표를 보여 주고 사유 이해도를 비교한다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "가상 심사 기록 20팀분을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 항목 카드, 코멘트 원문, 문의 연결 3개다."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "LLM 은 요약에만 쓰고, 근거 대조와 비식별 처리는 규칙 코드가 한다."
+      },
+      "prob": {
+       "score": 15,
+       "quote": "탈락 후 문의 게시글이 늘고, 운영진은 같은 설명을 반복한다(가상 관찰: 가상 대회 1건에서 문의 28건 중 19건이 사유 문의)."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "R_결과피드백리포트_2",
-    "sonnet_rev": "R_결과피드백리포트_5_rev"
+    "sonnet_rev": "R_결과피드백리포트_5_rev",
+    "gemini_fwd": "R_결과피드백리포트_0",
+    "gemini_rev": "R_결과피드백리포트_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
-     "verdict": "ok",
-     "gap": 0.04,
+     "verdict": "weak",
+     "gap": 0.12,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": {
@@ -9741,50 +10711,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "S_개인정보점검_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 72,
+     "items": {
+      "prob": {
+       "score": 18,
+       "quote": "가상 제출물 50건 중 8건에 이메일 또는 전화번호가 있었다(가상 관찰: 일부러 넣은 값)."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "LLM 은 규칙으로 못 잡는 후보 표시에만 쓴다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 제출물 목록, 가림 미리보기, 후보 목록 3개다."
+      },
+      "impl": {
+       "score": 9,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "effect": {
+       "score": 11,
+       "quote": "일부러 넣은 개인정보 40개를 찾은 수와 정상 문장을 잘못 가린 수를 센다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "S_개인정보점검_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 71,
+     "items": {
+      "prob": {
+       "score": 18,
+       "quote": "가상 제출물 50건 중 8건에 이메일 또는 전화번호가 있었다(가상 관찰: 일부러 넣은 값)."
+      },
+      "sol": {
+       "score": 19,
+       "quote": "3. 문맥 점검: 입력은 가리지 못한 문장, 처리는 LLM 이 이름 · 주소 가능성을 표시, 결과는 운영진이 볼 후보 목록이다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 제출물 목록, 가림 미리보기, 후보 목록 3개다."
+      },
+      "impl": {
+       "score": 9,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "effect": {
+       "score": 11,
+       "quote": "일부러 넣은 개인정보 40개를 찾은 수와 정상 문장을 잘못 가린 수를 센다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "S_개인정보점검_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 74,
+     "items": {
+      "effect": {
+       "score": 11,
+       "quote": "일부러 넣은 개인정보 40개를 찾은 수와 정상 문장을 잘못 가린 수를 센다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "ux": {
+       "score": 15,
+       "quote": "화면은 제출물 목록, 가림 미리보기, 후보 목록 3개다."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "LLM 은 규칙으로 못 잡는 후보 표시에만 쓴다."
+      },
+      "prob": {
+       "score": 18,
+       "quote": "가상 제출물 50건 중 8건에 이메일 또는 전화번호가 있었다(가상 관찰: 일부러 넣은 값)."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "S_개인정보점검_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 68,
+     "items": {
+      "effect": {
+       "score": 10,
+       "quote": "일부러 넣은 개인정보 40개를 찾은 수와 정상 문장을 잘못 가린 수를 센다."
+      },
+      "impl": {
+       "score": 8,
+       "quote": "2주 안에 정적 웹으로 만든다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 제출물 목록, 가림 미리보기, 후보 목록 3개다."
+      },
+      "sol": {
+       "score": 19,
+       "quote": "LLM 은 규칙으로 못 잡는 후보 표시에만 쓴다."
+      },
+      "prob": {
+       "score": 17,
+       "quote": "가상 제출물 50건 중 8건에 이메일 또는 전화번호가 있었다(가상 관찰: 일부러 넣은 값)."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "S_개인정보점검_3",
-    "sonnet_rev": "S_개인정보점검_7_rev"
+    "sonnet_rev": "S_개인정보점검_7_rev",
+    "gemini_fwd": "S_개인정보점검_1",
+    "gemini_rev": "S_개인정보점검_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "ok",
-     "gap": 0.0,
+     "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 1/15"
     }
    },
    "hidden": {
@@ -10185,50 +11276,171 @@
       }
      },
      "simulated": false
+    },
+    {
+     "run_id": "T_수상작아카이브_0",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 0,
+     "total": 76,
+     "items": {
+      "prob": {
+       "score": 20,
+       "quote": "가상 참가자 8명에게 지난 수상작 중 특정 기법을 쓴 것을 찾게 했더니 평균 12분이 걸렸다(가상 관찰, 표본이 작음)."
+      },
+      "sol": {
+       "score": 21,
+       "quote": "1. 태그 붙이기: 입력은 공개 허락을 받은 수상작 요약, 처리는 LLM 이 주제 · 데이터 종류 · 기법 태그를 붙이고 원문 문장을 근거로 남김, 결과는 태그 목록이다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 검색, 목록, 상세 3개다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 수상작 40건을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "effect": {
+       "score": 10,
+       "quote": "가상 참가자 10명이 같은 작품을 찾는 시간을 게시판 탐색과 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "T_수상작아카이브_1",
+     "model": "gemini",
+     "order": "fwd",
+     "idx": 1,
+     "total": 72,
+     "items": {
+      "prob": {
+       "score": 19,
+       "quote": "가상 참가자 8명에게 지난 수상작 중 특정 기법을 쓴 것을 찾게 했더니 평균 12분이 걸렸다(가상 관찰, 표본이 작음)."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "1. 태그 붙이기: 입력은 공개 허락을 받은 수상작 요약, 처리는 LLM 이 주제 · 데이터 종류 · 기법 태그를 붙이고 원문 문장을 근거로 남김, 결과는 태그 목록이다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 검색, 목록, 상세 3개다."
+      },
+      "impl": {
+       "score": 10,
+       "quote": "가상 수상작 40건을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "effect": {
+       "score": 10,
+       "quote": "가상 참가자 10명이 같은 작품을 찾는 시간을 게시판 탐색과 비교한다."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "T_수상작아카이브_5_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 5,
+     "total": 73,
+     "items": {
+      "effect": {
+       "score": 10,
+       "quote": "가상 참가자 10명이 같은 작품을 찾는 시간을 게시판 탐색과 비교한다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 수상작 40건을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "ux": {
+       "score": 14,
+       "quote": "화면은 검색, 목록, 상세 3개다."
+      },
+      "sol": {
+       "score": 20,
+       "quote": "1. 태그 붙이기: 입력은 공개 허락을 받은 수상작 요약, 처리는 LLM 이 주제 · 데이터 종류 · 기법 태그를 붙이고 원문 문장을 근거로 남김, 결과는 태그 목록이다."
+      },
+      "prob": {
+       "score": 18,
+       "quote": "가상 참가자 8명에게 지난 수상작 중 특정 기법을 쓴 것을 찾게 했더니 평균 12분이 걸렸다(가상 관찰, 표본이 작음)."
+      }
+     },
+     "simulated": false
+    },
+    {
+     "run_id": "T_수상작아카이브_6_rev",
+     "model": "gemini",
+     "order": "rev",
+     "idx": 6,
+     "total": 71,
+     "items": {
+      "effect": {
+       "score": 10,
+       "quote": "가상 참가자 10명이 같은 작품을 찾는 시간을 게시판 탐색과 비교한다."
+      },
+      "impl": {
+       "score": 11,
+       "quote": "가상 수상작 40건을 쓰고 LLM 결과는 미리 계산한다."
+      },
+      "ux": {
+       "score": 13,
+       "quote": "화면은 검색, 목록, 상세 3개다."
+      },
+      "sol": {
+       "score": 19,
+       "quote": "1. 태그 붙이기: 입력은 공개 허락을 받은 수상작 요약, 처리는 LLM 이 주제 · 데이터 종류 · 기법 태그를 붙이고 원문 문장을 근거로 남김, 결과는 태그 목록이다."
+      },
+      "prob": {
+       "score": 18,
+       "quote": "가상 참가자 8명에게 지난 수상작 중 특정 기법을 쓴 것을 찾게 했더니 평균 12분이 걸렸다(가상 관찰, 표본이 작음)."
+      }
+     },
+     "simulated": false
     }
    ],
    "reps": {
     "sonnet_fwd": "T_수상작아카이브_1",
-    "sonnet_rev": "T_수상작아카이브_9_rev"
+    "sonnet_rev": "T_수상작아카이브_9_rev",
+    "gemini_fwd": "T_수상작아카이브_1",
+    "gemini_rev": "T_수상작아카이브_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
-    "sonnet_rev": 5
+    "sonnet_rev": 5,
+    "gemini_fwd": 2,
+    "gemini_rev": 2
    },
-   "pending": [
-    "gemini_fwd",
-    "gemini_rev"
-   ],
+   "pending": [],
    "judge": {
     "prob": {
      "verdict": "ok",
-     "gap": 0.04,
+     "gap": 0.08,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/25"
+     "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/20"
+     "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
-     "verdict": "ok",
-     "gap": 0.0,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 0/15"
+     "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
-     "verdict": "ok",
-     "gap": 0.067,
+     "verdict": "weak",
+     "gap": 0.133,
      "simulated": true,
-     "basis": "대표 2회 점수 폭 1/15"
+     "basis": "대표 4회 점수 폭 2/15"
     }
    },
    "hidden": {

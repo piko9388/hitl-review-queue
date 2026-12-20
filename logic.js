@@ -100,34 +100,95 @@
     });
     return { K: K, cap: cap, conds: conds, info: info, overflow: cand.slice(cap.first).map(function (c) { return c.id; }) };
   };
-  // 심사위원 한 명의 대기열 순서: 두 사람 검토 → 상한에서 밀린 건 → 나머지. 같은 층에서는 범위가 넓은 건 먼저.
-  L.queueFor = function (cases, plan, judge, added) {
-    var tierN = { double: 0, overflow: 1, single: 2 };
-    var ids = cases.filter(function (c) {
+  // 심사위원 한 명에게 배정된 건(처음 배정 + 재계산으로 더한 건). 순서 없음(건 글자순).
+  L.assignedIds = function (cases, plan, judge, added) {
+    return cases.filter(function (c) {
       return plan.info[c.id].judges.indexOf(judge) >= 0 || (added && added[c.id] === judge);
     }).map(function (c) { return c.id; });
-    ids.sort(function (a, b) {
-      var na = added && added[a] === judge ? 0 : 1, nb = added && added[b] === judge ? 0 : 1;
-      if (na !== nb) return na - nb;
+  };
+  var TIER_N = { double: 0, overflow: 1, single: 2 };
+  function byPriority(plan) {
+    return function (a, b) {
       var x = plan.info[a], y = plan.info[b];
-      return tierN[x.tier] - tierN[y.tier] || y.range.width - x.range.width || (a < b ? -1 : 1);
+      return TIER_N[x.tier] - TIER_N[y.tier] || y.range.width - x.range.width || (a < b ? -1 : 1);
+    };
+  }
+  // 배정 우선순위(운영진 화면 전용): 재계산 추가분 → 두 사람 검토 → 상한에서 밀린 건 → 나머지. 같은 층에서는 범위가 넓은 건 먼저.
+  // 이 순서는 LLM 정보를 담고 있어 심사위원 화면에 쓰지 않는다.
+  L.priorityQueue = function (cases, plan, judge, added) {
+    var ids = L.assignedIds(cases, plan, judge, added), pr = byPriority(plan);
+    return ids.sort(function (a, b) {
+      var na = added && added[a] === judge ? 0 : 1, nb = added && added[b] === judge ? 0 : 1;
+      return na - nb || pr(a, b);
     });
-    return ids;
+  };
+  // 운영진 배정표의 줄 순서(전체 건).
+  L.opsOrder = function (cases, plan) {
+    return cases.map(function (c) { return c.id; }).sort(byPriority(plan));
+  };
+
+  /* ---- 심사위원 화면의 순서: 씨앗(심사위원 이름)으로 정한 결정적 섞기 ---- */
+  // 32비트 해시(FNV-1a 뒤 murmur3 마무리 섞기). 같은 글자열이면 늘 같은 값.
+  L.hash32 = function (s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return h >>> 0;
+  };
+  // 건마다 (씨앗|건) 해시로 줄 세운다. 건이 더해지거나 빠져도 나머지 건의 앞뒤는 그대로다.
+  L.shuffleBySeed = function (ids, seed) {
+    var key = {};
+    ids.forEach(function (id) { key[id] = L.hash32(String(seed) + "|" + id); });
+    return ids.slice().sort(function (a, b) { return key[a] - key[b] || (a < b ? -1 : 1); });
+  };
+
+  /* ---- 숨은 글자 의심 건의 배정 보류 ---- */
+  // decisions: {caseId: "clear"(문제없음) | "explain"(소명 요청)}. 판단 전에는 값이 없다.
+  // 반환: null(보류 대상 아님) · "pending"(판단 대기 · 배정 보류) · "explain"(소명 대기 · 보류 유지) · "clear"(문제없음 · 배정됨)
+  L.holdStatus = function (c, decisions) {
+    var v = L.hiddenStatus(c);
+    if (v !== "hidden" && v !== "review") return null;
+    var d = decisions && decisions[c.id];
+    if (d === "clear") return "clear";
+    return d === "explain" ? "explain" : "pending";
+  };
+  L.heldIds = function (cases, decisions) {
+    return cases.filter(function (c) {
+      var h = L.holdStatus(c, decisions);
+      return h === "pending" || h === "explain";
+    }).map(function (c) { return c.id; });
+  };
+  // 심사위원 화면의 대기열: 보류 건을 빼고, 심사위원 이름(seed)으로 섞는다. 새로 배정된 건도 섞인 자리에 들어간다.
+  L.judgeQueue = function (cases, plan, judge, added, decisions, seed) {
+    var held = L.heldIds(cases, decisions);
+    var ids = L.assignedIds(cases, plan, judge, added).filter(function (id) { return held.indexOf(id) < 0; });
+    return L.shuffleBySeed(ids, seed);
   };
 
   /* ---- 재계산(한 번) ---- */
   // reviews: {caseId: {A: 합계, B: 합계}} (저장된 현재 점수).
   // 한 사람 검토 건은 그 사람이 저장해야 하고, 두 사람 검토 건은 적어도 한 사람이 저장해야 합산 점수를 낼 수 있다.
-  L.singleDone = function (cases, plan, reviews) {
+  // 숨은 글자 판단으로 배정이 보류된 건(held)은 심사위원이 볼 수 없으므로 이 조건에서 뺀다.
+  L.singleDone = function (cases, plan, reviews, held) {
+    held = held || [];
     return cases.every(function (c) {
+      if (held.indexOf(c.id) >= 0) return true;
       var js = plan.info[c.id].judges, rv = reviews[c.id] || {};
       var saved = js.filter(function (j) { return typeof rv[j] === "number"; }).length;
       return js.length === 1 ? saved === 1 : saved >= 1;
     });
   };
-  // 재계산은 한 번만: 이미 했으면 거짓.
+  // 재계산은 한 번만: 이미 했으면 거짓. state.hidDec(숨은 글자 판단)로 보류 건을 빼고 본다.
   L.canRecalc = function (state, cases, plan, reviews) {
-    return !state.recalc && L.singleDone(cases, plan, reviews);
+    return !state.recalc && L.singleDone(cases, plan, reviews, L.heldIds(cases, state.hidDec));
+  };
+  // 선발 인원 바꾸기. 재계산을 한 뒤에는 잠근다(처음 상태로만 되돌릴 수 있다).
+  // 반환: {ok:true} · {ok:false, reason:"range"(1 이상 건 수 미만의 정수가 아님) | "locked"(재계산 뒤)}
+  L.setK = function (state, K, n) {
+    if (!(typeof K === "number" && Math.floor(K) === K && K >= 1 && K < n)) return { ok: false, reason: "range" };
+    if (state.recalc) return { ok: false, reason: "locked" };
+    state.K = K;
+    return { ok: true };
   };
   L.judgeAvg = function (rv) {
     var v = Object.keys(rv || {}).map(function (j) { return rv[j]; }).filter(function (n) { return typeof n === "number"; });
@@ -137,6 +198,9 @@
     opts = opts || {};
     var K = plan.K, band = opts.band || L.defaultBand(K), gapMin = opts.gap || 10;
     conds = plan.conds;
+    // 보류 건(심사 점수가 없을 수 있음)은 합산 순위에서 뺀다.
+    var held = opts.held || [];
+    cases = cases.filter(function (c) { return held.indexOf(c.id) < 0; });
     var rows = cases.map(function (c) {
       var llm = L.llmMean(c, conds), jv = L.judgeAvg(reviews[c.id]);
       return { id: c.id, llm: llm, judge: jv, combined: 0.5 * llm + 0.5 * jv };
@@ -164,7 +228,7 @@
       if (i < room) added[r.id] = plan.info[r.id].judges[0] === "A" ? "B" : "A";
       else overflow.push(r.id);
     });
-    return { band: band, gapMin: gapMin, rows: rows, added: added, overflow: overflow };
+    return { band: band, gapMin: gapMin, rows: rows, added: added, overflow: overflow, held: held.slice() };
   };
   // 두 사람이 본 건이 다시 엇갈리면 세 번째 배정 대신 운영진이 판단한다.
   L.disagreements = function (reviews, gapMin) {
