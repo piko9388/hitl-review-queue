@@ -330,17 +330,18 @@ function suite(L) {
   t("보류: 문제없음 · 분석 안 한 건은 보류 대상이 아니다", () =>
     ["P", "Q", "A"].every((id) => L.holdStatus(all.find((c) => c.id === id), {}) === null && inAnyQueue(id, {})) || "보류 대상이 아닌 건이 빠졌다");
   const fillVisible = (dec) => { const rv = {}; ["A", "B"].forEach((j) => L.judgeQueue(all, P20, j, {}, dec, j).forEach((id) => { (rv[id] ||= {})[j] = Math.round(L.llmMean(all.find((c) => c.id === id), conds)); })); return rv; };
-  t("보류: 보류 건은 재계산 가능 조건을 막지 않는다(보이는 건을 모두 저장하면 재계산 가능)", () => {
-    const st = { recalc: null, hidDec: {} }, rv = fillVisible({});
-    return (L.canRecalc(st, all, P20, rv) === true && L.singleDone(all, P20, rv) === false) || "보류 건 때문에 재계산이 막혔다";
+  const DONE = { K: "out", L: "out", M: "out", N: "out", O: "out", R: "clear" };
+  t("재계산 조건: 판단 대기나 소명 대기가 하나라도 남으면 못 하고, 모두 결론이 나면 한다(실격 건은 저장 없이도 막지 않음)", () => {
+    const can = (dec) => L.canRecalc({ recalc: null, hidDec: dec }, all, P20, fillVisible(dec));
+    return (can({}) === false && can({ ...DONE, L: "explain" }) === false && can(DONE) === true && L.singleDone(all, P20, fillVisible(DONE)) === false) || [can({}), can({ ...DONE, L: "explain" }), can(DONE)].join();
   });
   t("보류: 보류 건은 재계산 합산 순위에서 빠지고, 결과가 숫자다", () => {
     const rv = fillVisible({}), r = L.recalc(all, P20, rv, conds, { held: L.heldIds(all, {}) });
     return (r.rows.length === all.length - hidReview.length && r.rows.every((x) => isFinite(x.combined)) && !r.rows.some((x) => hidReview.includes(x.id))) || r.rows.length;
   });
   t("보류: 문제없음으로 풀린 건은 저장해야 재계산할 수 있다", () => {
-    const st = { recalc: null, hidDec: { K: "clear" } }, rv = fillVisible({});
-    return L.canRecalc(st, all, P20, rv) === false || "풀린 건이 저장 없이 통과했다";
+    const rv = fillVisible(DONE); delete rv.R;
+    return L.canRecalc({ recalc: null, hidDec: DONE }, all, P20, rv) === false || "풀린 건이 저장 없이 통과했다";
   });
 
   /* 재계산 */
@@ -366,6 +367,15 @@ function suite(L) {
     const st = { recalc: null, K: 3 };
     return (L.setK(st, 4, 10).ok && st.K === 4 && L.setK(st, 10, 10).reason === "range" && L.setK(st, 2.5, 10).reason === "range" && st.K === 4) || JSON.stringify(st);
   });
+
+  t("선발 인원 잠금: 점수가 하나라도 저장된 뒤에는 거절되고, 저장 전에는 바뀐다", () => {
+    const st = { recalc: null, K: 3, reviews: { "A|C": { total: 60 } } }, st0 = { recalc: null, K: 3, reviews: {} };
+    const r = L.setK(st, 4, 10);
+    return (r.ok === false && r.reason === "saved" && st.K === 3 && L.setK(st0, 4, 10).ok && st0.K === 4) || JSON.stringify(r);
+  });
+  t("보류: 실격은 소명 요청 뒤에만 고를 수 있고, 실격 건은 대기열에 없다", () =>
+    (!L.canDecide("", "out") && !L.canDecide("clear", "out") && L.canDecide("explain", "out") && L.canDecide("", "explain") && L.canDecide("explain", "clear") && !L.canDecide("", "") &&
+      !inAnyQueue("K", { K: "out" }) && L.holdStatus(all.find((c) => c.id === "K"), { K: "out" }) === "out") || "실격 규칙이 어긋났다");
 
   t("재계산: 사람과 LLM 이 10점 이상 엇갈린 한 사람 검토 건에 다른 심사위원이 붙는다", () => {
     const rv = mkRev({ H: 12 }); const r = L.recalc(cases, P, rv, conds, {});
@@ -428,9 +438,14 @@ const mutants = [
   ["심사위원 대기열을 섞지 않고 우선순위 순서로 보임", "return L.shuffleBySeed(ids, seed);", "return L.priorityQueue(cases, plan, judge, added).filter(function (id) { return ids.indexOf(id) >= 0; });"],
   ["새로 배정된 건을 섞인 자리 대신 맨 위에 둠", "return L.shuffleBySeed(ids, seed);", "var sh = L.shuffleBySeed(ids, seed); return sh.filter(function (id) { return added && added[id] === judge; }).concat(sh.filter(function (id) { return !(added && added[id] === judge); }));"],
   ["섞기가 결정적이지 않음(씨앗 대신 Math.random)", 'key[id] = L.hash32(String(seed) + "|" + id);', "key[id] = Math.floor(Math.random() * 4294967296);"],
-  ["숨은 글자 의심 건을 보류하지 않음", 'return h === "pending" || h === "explain";', "return false;"],
-  ["「소명 요청」이면 보류를 풂", 'return h === "pending" || h === "explain";', 'return h === "pending";'],
-  ["보류 건도 재계산 가능 조건에 넣음", "if (held.indexOf(c.id) >= 0) return true;", ""],
+  ["숨은 글자 의심 건을 보류하지 않음", 'return h === "pending" || h === "explain" || h === "out";', "return false;"],
+  ["「소명 요청」이면 보류를 풂", 'return h === "pending" || h === "explain" || h === "out";', 'return h === "pending";'],
+  ["실격 건을 다시 대기열에 넣음", ' || h === "out";', ";"],
+  ["소명 없이 실격을 고를 수 있음", 'return prev === "explain" || prev === "out";', "return true;"],
+  ["채점 뒤에도 선발 인원을 바꿀 수 있음", 'if (state.reviews && Object.keys(state.reviews).length) return { ok: false, reason: "saved" };', ""],
+  ["판단이 남아도 재계산을 열어 줌", "!L.undecidedIds(cases, state.hidDec).length && ", ""],
+  ["소명 대기를 결론으로 셈", 'return h === "pending" || h === "explain";', 'return h === "pending";'],
+  ["실격 건에도 점수를 요구함", "if (held.indexOf(c.id) >= 0) return true;", ""],
   ["재계산 뒤 선발 인원을 바꾸면 재계산을 다시 열어 줌(잠금 없음)", 'if (state.recalc) return { ok: false, reason: "locked" };', "state.recalc = null;"],
 ];
 let caught = 0, bad = 0, mutSkipped = 0;

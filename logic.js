@@ -144,19 +144,31 @@
 
   /* ---- 숨은 글자 의심 건의 배정 보류 ---- */
   // decisions: {caseId: "clear"(문제없음) | "explain"(소명 요청)}. 판단 전에는 값이 없다.
-  // 반환: null(보류 대상 아님) · "pending"(판단 대기 · 배정 보류) · "explain"(소명 대기 · 보류 유지) · "clear"(문제없음 · 배정됨)
+  // 반환: null(보류 대상 아님) · "pending"(판단 대기 · 배정 보류) · "explain"(소명 대기 · 보류 유지) · "clear"(문제없음 · 배정됨) · "out"(실격 · 심사에서 뺌)
   L.holdStatus = function (c, decisions) {
     var v = L.hiddenStatus(c);
     if (v !== "hidden" && v !== "review") return null;
     var d = decisions && decisions[c.id];
     if (d === "clear") return "clear";
-    return d === "explain" ? "explain" : "pending";
+    return d === "explain" || d === "out" ? d : "pending";
   };
   L.heldIds = function (cases, decisions) {
     return cases.filter(function (c) {
       var h = L.holdStatus(c, decisions);
+      return h === "pending" || h === "explain" || h === "out";
+    }).map(function (c) { return c.id; });
+  };
+  // 아직 결론이 나지 않은 건(판단 대기 · 소명 대기). 하나라도 있으면 재계산하지 않는다: 나중에 풀려도 합산 순위에 들어올 길이 없기 때문이다.
+  L.undecidedIds = function (cases, decisions) {
+    return cases.filter(function (c) {
+      var h = L.holdStatus(c, decisions);
       return h === "pending" || h === "explain";
     }).map(function (c) { return c.id; });
+  };
+  // 판단 순서: 실격은 소명을 요청한 뒤에만 고를 수 있다.
+  L.canDecide = function (prev, next) {
+    if (next === "out") return prev === "explain" || prev === "out";
+    return next === "clear" || next === "explain";
   };
   // 심사위원 화면의 대기열: 보류 건을 빼고, 심사위원 이름(seed)으로 섞는다. 새로 배정된 건도 섞인 자리에 들어간다.
   L.judgeQueue = function (cases, plan, judge, added, decisions, seed) {
@@ -178,15 +190,17 @@
       return js.length === 1 ? saved === 1 : saved >= 1;
     });
   };
-  // 재계산은 한 번만: 이미 했으면 거짓. state.hidDec(숨은 글자 판단)로 보류 건을 빼고 본다.
+  // 재계산은 한 번만: 이미 했으면 거짓. 숨은 글자 판단이 모두 끝나야 하고, 실격 건만 빼고 본다.
   L.canRecalc = function (state, cases, plan, reviews) {
-    return !state.recalc && L.singleDone(cases, plan, reviews, L.heldIds(cases, state.hidDec));
+    return !state.recalc && !L.undecidedIds(cases, state.hidDec).length && L.singleDone(cases, plan, reviews, L.heldIds(cases, state.hidDec));
   };
   // 선발 인원 바꾸기. 재계산을 한 뒤에는 잠근다(처음 상태로만 되돌릴 수 있다).
-  // 반환: {ok:true} · {ok:false, reason:"range"(1 이상 건 수 미만의 정수가 아님) | "locked"(재계산 뒤)}
+  // 점수가 하나라도 저장된 뒤에도 잠근다: 바꾸면 배정이 다시 섞여 이미 채점한 건이 대기열에서 빠진다.
+  // 반환: {ok:true} · {ok:false, reason:"range"(1 이상 건 수 미만의 정수가 아님) | "locked"(재계산 뒤) | "saved"(점수 저장 뒤)}
   L.setK = function (state, K, n) {
     if (!(typeof K === "number" && Math.floor(K) === K && K >= 1 && K < n)) return { ok: false, reason: "range" };
     if (state.recalc) return { ok: false, reason: "locked" };
+    if (state.reviews && Object.keys(state.reviews).length) return { ok: false, reason: "saved" };
     state.K = K;
     return { ok: true };
   };
