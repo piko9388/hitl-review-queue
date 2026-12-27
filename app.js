@@ -5,9 +5,9 @@
   var ACT = L.activeConds(D.cases, CONDS);            // 계산에 쓰는 조건(모든 건에 결과가 있는 조건)
   var DROP = CONDS.filter(function (k) { return ACT.indexOf(k) < 0; });
   CASES.forEach(function (c) { BY[c.id] = c; });
-  var KEY = "hitl_proto_v3", ROLE_KEY = "hitl_proto_v3_role";
+  var KEY = "hitl_proto_v4", ROLE_KEY = "hitl_proto_v4_role";
   var JUDGES = { A: "심사위원 A", B: "심사위원 B" };   // 이름이 곧 대기열 섞기의 씨앗이다
-  var VERD = { ok: ["done", "뒷받침함"], weak: ["weak", "약함"], no: ["warn", "뒷받침 못 함"] };
+  var VERD = { ok: ["chk", "작음"], weak: ["weak", "보통"], no: ["warn", "큼"] };
   var DEC = { clear: "문제없음", explain: "소명 요청", out: "실격" };
   var app = document.getElementById("app");
 
@@ -15,22 +15,28 @@
   var warnBar = document.createElement("div");
   warnBar.className = "warnbar"; warnBar.hidden = true;
   document.body.insertBefore(warnBar, app);
+  // 띠가 보이는 동안 고정된 위쪽 막대를 띠 아래로 내린다(띠가 제목 줄을 가리지 않게)
+  function placeBar() { var r = document.documentElement.style; if (warnBar.hidden) r.removeProperty("--wb"); else r.setProperty("--wb", warnBar.offsetHeight + "px"); }
+  function hideWarn() { warnBar.hidden = true; placeBar(); }
+  window.addEventListener("resize", placeBar);
   function warn(msg) {
     warnBar.innerHTML = "<span>" + esc(msg) + '</span><button class="btn gray" type="button">닫기</button>';
-    warnBar.hidden = false;
-    warnBar.querySelector("button").addEventListener("click", function () { warnBar.hidden = true; });
+    warnBar.hidden = false; placeBar();
+    warnBar.querySelector("button").addEventListener("click", hideWarn);
   }
   var SAVE_FAIL = "저장하지 못했다. 브라우저 저장 공간이 꽉 찼거나 막혀 있다. 이 화면을 닫으면 방금 넣은 값이 사라진다.";
   // 바꾸고 저장한다. 저장에 실패하면 바꾸기 전으로 되돌리고 거짓을 준다(저장되지 않은 값을 저장된 것처럼 보이지 않게).
   function commit(change) { var before = JSON.stringify(S); change(); if (save()) return true; S = JSON.parse(before); return false; }
 
   /* ---- 저장 ---- */
-  function fresh() { return { K: D.meta.defaultK, reviews: {}, recalc: null, hidDec: {}, hidLog: [] }; }
+  function fresh() { return { K: D.meta.defaultK, reviews: {}, recalc: null, hidDec: {}, hidLog: [], gapDec: {}, ovfDec: {} }; }
   var S;
   try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); }
   catch (e) { S = fresh(); warn("브라우저 저장소를 읽지 못했다. 처음 상태로 연다. 넣은 값이 저장되지 않을 수 있다."); }
+  if (!S.gapDec) S.gapDec = {};
+  if (!S.ovfDec) S.ovfDec = {};
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); warnBar.hidden = true; return true; } catch (e) { warn(SAVE_FAIL); return false; }
+    try { localStorage.setItem(KEY, JSON.stringify(S)); hideWarn(); return true; } catch (e) { warn(SAVE_FAIL); return false; }
   }
   function getRole() { try { return localStorage.getItem(ROLE_KEY) || ""; } catch (e) { return ""; } }
   function setRole(r) { try { localStorage.setItem(ROLE_KEY, r); } catch (e) { warn(SAVE_FAIL); } }
@@ -41,7 +47,6 @@
   var SRC = {
     m: ["실측", "가상 기획서에 실제로 돌린 결과다(LLM 채점 점수 · 근거 인용 · 숨은 글자 분석)."],
     c: ["규칙 계산", "실측 값에서 계산한 값이다(순위 범위 · 경계 판정 · 배정 · 합산 순위)."],
-    v: ["가상 판정", "근거 판정의 실측은 아직 없다. 대표 회차의 항목 점수 폭으로 만든 가짜 판정이다. 기획서 6판은 다른 모델이 근거를 보고 판정한다."],
     i: ["입력", "심사위원 · 운영진이 이 화면에서 넣은 값이다."],
     g: ["가상 입력", "시험용으로 채운 점수가 섞여 있다. 실제 사람이 매긴 점수가 아니다."],
     s: ["대체", "합산의 LLM 몫이다. 실서비스는 데이커 기존 LLM 점수를 쓰고, 시제품은 대표 회차 평균으로 대신한다."]
@@ -52,7 +57,18 @@
   }
 
   /* ---- 계산 ---- */
-  function plan() { return L.buildPlan(CASES, S.K, CONDS); }
+  function outIds() { return CASES.filter(function (c) { return L.holdStatus(c, S.hidDec) === "out"; }).map(function (c) { return c.id; }); }
+  function plan() {
+    var P = L.buildPlan(CASES, S.K, CONDS, outIds());
+    // 운영진이 상한 밖에서 두 번째 심사위원을 지정한 건
+    Object.keys(S.ovfDec).forEach(function (id) { var x = P.info[id]; if (S.ovfDec[id].choice === "two" && x.judges.length < 2 && !added()[id]) x.judges = ["A", "B"]; });
+    return P;
+  }
+  // 상한이나 몫을 넘어 운영진이 정할 건(다시 계산에서 추가 배정된 건은 뺀다)
+  function ovfIds(P) {
+    var ids = P.overflow.concat(S.recalc ? S.recalc.overflow.filter(function (id) { return P.overflow.indexOf(id) < 0; }) : []);
+    return ids.filter(function (id) { return !added()[id]; });
+  }
   function compress(ids) {   // ["K","L","M","O"] → "K~M · O"
     var out = [], i = 0;
     while (i < ids.length) {
@@ -93,7 +109,7 @@
   function reasonsText(P, id, forJudge) {
     var x = P.info[id], out = [];
     if (x.reasons.indexOf("range") >= 0) out.push("LLM 여러 회(모델 · 평가표 순서별)의 순위가 선발 경계 근처에서 엇갈림");
-    if (x.reasons.indexOf("unsupported") >= 0) out.push("다른 모델이 「뒷받침 못 함」으로 판정한 근거가 있음");
+    if (x.reasons.indexOf("unsupported") >= 0) out.push("한 항목에서 LLM 점수가 크게 벌어짐(만점의 25% 이상)");
     if (x.tier === "overflow") out.push(forJudge ? "두 사람 검토 상한 때문에 한 사람 검토로 둠" : "두 사람 검토 상한을 넘어 한 사람 검토로 둠(운영진 확인)");
     if (S.recalc && S.recalc.added[id]) out.push("한 번 다시 계산한 합산 점수에서 추가 검토가 필요하다고 나옴");
     if (!out.length) out.push("순위 범위가 선발선을 넘지 않아 한 사람 검토");
@@ -108,9 +124,13 @@
         }).join("") + "</tr>";
       }).join("") + "</table></div>";
   }
+  function rangeText(r) { return r.min === r.max ? r.min + "위" : r.min + "~" + r.max + "위"; }
   function barHtml(x, N, K) {
     var cross = x.reasons.indexOf("range") >= 0;
     var dots = x.ranks.map(function (rk) { return '<div class="dot" style="left:' + ((rk - 0.5) / N * 100) + '%"></div>'; }).join("");
+    // 같은 순위가 겹치면 점 옆에 ×n 을 적는다(점이 회차 수보다 적어 보이지 않게)
+    var cnt = {}; x.ranks.forEach(function (rk) { cnt[rk] = (cnt[rk] || 0) + 1; });
+    dots += Object.keys(cnt).filter(function (rk) { return cnt[rk] > 1; }).map(function (rk) { return '<span class="dup" style="left:' + ((rk - 0.5) / N * 100) + '%">×' + cnt[rk] + "</span>"; }).join("");
     return '<div class="bar"><div class="rng' + (cross ? " x" : "") + '" style="left:' + ((x.range.min - 1) / N * 100) + "%;width:" + ((x.range.max - x.range.min + 1) / N * 100) + '%"></div>' +
       dots + '<div class="cut" style="left:' + (K / N * 100) + '%"></div></div>';
   }
@@ -132,12 +152,12 @@
   function viewRoles() {
     var P = plan(), N = CASES.length;
     // 실제 데이터에서 선발선을 넘나드는 건 하나(범위가 가장 넓은 건). 건 이름은 보이지 않는다.
-    var ex = CASES.map(function (c) { return P.info[c.id]; }).filter(function (x) { return x.reasons.indexOf("range") >= 0; })
+    var ex = CASES.map(function (c) { return P.info[c.id]; }).filter(function (x) { return x.reasons.indexOf("range") >= 0 && !L.holdStatus(BY[x.id], {}); })
       .sort(function (a, b) { return b.range.width - a.range.width || (a.id < b.id ? -1 : 1); })[0];
     var demo = ex ? '<div class="hero-bar"><div class="legend">실제 채점 결과 한 건 · LLM ' + ACT.length + "회의 순위 " + ex.range.min + "~" + ex.range.max + "위 · 빨간 선은 선발 경계 " + src("c") + "</div>" +
-      barHtml(ex, N, S.K) + '<div class="tag">회차마다 선발 안과 밖을 오간다. 이런 건만 두 사람이 본다.</div></div>' : "";
+      barHtml(ex, N, S.K) + '<div class="tag">회차마다 선발 안과 밖을 오간다. 이런 건에 두 번째 심사위원을 먼저 붙인다.</div></div>' : "";
     shell(topBar("선발 경계 검토 대기열 · 시제품", "30초 체험"),
-      '<div class="pad"><div class="hero"><p class="lead">LLM 채점이 흔들려 선발선을 넘나드는 기획서만 골라 사람 두 명에게 보낸다.</p>' + demo +
+      '<div class="pad"><div class="hero"><p class="lead">LLM 채점이 흔들려 선발선을 넘나드는 기획서부터 사람 두 명에게 보낸다.</p>' + demo +
       '<div class="row"><a class="btn" href="#/judge/A" data-role="judge">심사위원으로 바로 체험</a><span class="tag">건 하나를 열고 「예시 점수로 저장(가상)」을 누르면 저장 뒤 화면이 열린다.</span></div></div>' +
       '<h2>역할 고르기</h2><div class="roles">' +
       '<a class="role" href="#/ops" data-role="ops"><b>운영진</b><div class="tag">순위 범위 · 선발 경계 · 배정 · 숨은 글자</div></a>' +
@@ -146,6 +166,9 @@
       '<div class="note">두 심사위원은 서로의 점수를 보지 않는다. 체험판은 역할을 여기서 고르고, 실서비스는 계정 권한으로 나눈다. 모든 값은 이 브라우저에만 저장되며 운영진 화면의 「처음 상태로」로 지운다.</div></div>');
     bindRoleLinks();
   }
+
+  // 운영진이 재확인을 요청했고 아직 두 점수가 벌어져 있는 건
+  function askAgain(id) { return !!S.gapDec[id] && S.gapDec[id].choice === "again" && L.disagreements(totals(), 10).indexOf(id) >= 0; }
 
   /* ---- 심사위원 대기열 ---- */
   function viewQueue(j) {
@@ -157,11 +180,11 @@
       rows.push({ cells: [String(n), "건 " + id, '<a href="#/judge/' + j + "/case/" + id + '">' + esc(BY[id].title) + "</a>", "미검토"] });
     });
     done.forEach(function (id) {
-      rows.push({ cls: "mute", cells: ["–", "건 " + id, '<a href="#/judge/' + j + "/case/" + id + '">' + esc(BY[id].title) + "</a>", '<span class="b done">저장됨</span>'] });
+      rows.push({ cls: "mute", cells: ["–", "건 " + id, '<a href="#/judge/' + j + "/case/" + id + '">' + esc(BY[id].title) + "</a>", '<span class="b done">저장됨</span>' + (askAgain(id) ? ' <span class="b weak">재확인 요청</span>' : "")] });
     });
     shell(topBar("심사 · 내 대기열", JUDGES[j] + " · 남은 <b>" + todo.length + "건</b> · 저장 " + done.length + "건", "#/", true),
       '<div class="pad"><h2>위에서부터 차례로 검토한다</h2>' + (rows.length ? ctable(["순서", "건", "제목", "상태"], rows) : '<div class="note">아직 배정된 건이 없다.</div>') +
-      '<div class="note">순서는 심사위원마다 고정된 무작위 순서다. 순서로 LLM 판단이 드러나지 않게 섞었다. 대기열에 놓인 이유와 LLM 점수는 내 점수를 저장한 뒤에 보인다. 모든 건은 같은 평가표로 끝까지 읽고 채점한다. 운영진이 확인 중인 건은 나중에 더해질 수 있다.</div></div>');
+      '<div class="note">순서는 심사위원마다 고정된 무작위 순서다. 순서로 LLM 판단이 드러나지 않게 섞었다. 대기열에 놓인 이유와 LLM 점수는 내 점수를 저장한 뒤에 보인다. 모든 건은 같은 평가표로 끝까지 읽고 채점한다. 운영진이 확인 중인 건과 추가로 배정된 건은 나중에 더해질 수 있다.</div></div>');
   }
 
   /* ---- 건별 검토 ---- */
@@ -183,18 +206,25 @@
     });
     return { scores: sc, total: sum };
   }
+  // 가상 점수의 벗어남. 「예시 점수로 저장」과 「시험용으로 채우기」가 같은 값을 쓴다.
+  // 순서 값은 숨은 글자 판단이 끝난 뒤의 처음 배정 대기열에서의 자리다(나중에 추가 배정된 건은 0).
+  function simOff(j, id) {
+    var end = {}; CASES.forEach(function (c) { var h = L.hiddenStatus(c); if (h === "hidden") end[c.id] = "out"; else if (h === "review") end[c.id] = "clear"; });
+    var at = Math.max(0, L.judgeQueue(CASES, L.buildPlan(CASES, S.K, CONDS, Object.keys(end).filter(function (k) { return end[k] === "out"; })), j, {}, end, JUDGES[j]).indexOf(id));
+    return ((id.charCodeAt(0) * 7 + (j === "B" ? 5 : 0) + at * 3) % 21) - 10;
+  }
   function viewCase(j, id) {
     var P = plan(), c = BY[id];
     if (!c || assigned(j, P).indexOf(id) < 0) { location.hash = "#/judge/" + j; return; }
     var r = S.reviews[rvKey(j, id)], saved = !!r;
     var left = assigned(j, P).filter(function (x) { return !isSaved(j, x); }), todo = left.length;
     var nRuns = ACT.length;
-    var head = "<tr><th>항목</th><th>내 점수" + (saved ? " " + src(isSim(r) ? "g" : "i") : "") + "</th>" + (saved ? "<th>LLM " + nRuns + "회 범위 " + src("m") + "</th><th>근거 판정 " + src("v") + "</th>" : "") + "</tr>";
+    var head = "<tr><th>항목</th><th>내 점수" + (saved ? " " + src(isSim(r) ? "g" : "i") : "") + "</th>" + (saved ? "<th>LLM " + nRuns + "회 범위 " + src("m") + "</th><th>LLM 점수 폭 " + src("c") + "</th>" : "") + "</tr>";
     var rows = "", sum = 0;
     ITEMS.forEach(function (it) {
       var v = saved ? r.scores[it.key] : "";
       if (saved) sum += v;
-      rows += "<tr><td>" + esc(it.name) + '</td><td><input class="s" inputmode="numeric" data-k="' + it.key + '" data-max="' + it.max + '" value="' + v + '"> /' + it.max + "</td>";
+      rows += "<tr><td>" + esc(it.name) + '</td><td style="white-space:nowrap"><input class="s" inputmode="numeric" data-k="' + it.key + '" data-max="' + it.max + '" value="' + v + '"> /' + it.max + "</td>";
       if (saved) {
         var ir = L.itemRange(c, it.key, ACT), jd = c.judge[it.key], vd = VERD[jd.verdict];
         rows += "<td>" + ir.min + " ~ " + ir.max + '</td><td><span class="b ' + vd[0] + '" title="' + esc(jd.basis || "") + '">' + vd[1] + "</span></td>";
@@ -209,7 +239,7 @@
       right += '<div class="row"><a class="btn" href="#/judge/' + j + (todo ? "/case/" + left[0] + '">다음 건 열기' : '">모두 끝남 · 대기열로') + '</a><button class="btn sub" id="saveBtn">수정 저장</button><span class="tag">저장됨 · 점수를 고치면 처음 점수가 함께 남는다</span></div>';
     } else {
       right += '<div class="row"><button class="btn" id="saveBtn">저장</button><button class="btn gray" id="exampleBtn">예시 점수로 저장(가상)</button></div>' +
-        '<div class="locked">내 점수를 저장하면 LLM 범위 · 근거 판정 · 대기열에 놓인 이유가 열린다.</div>';
+        '<div class="locked">내 점수를 저장하면 LLM 범위 · 점수 폭 · 대기열에 놓인 이유가 열린다.</div>';
     }
     right += '<div class="err" id="err"></div>';
     if (saved) {
@@ -218,7 +248,8 @@
         var ref = L.condsOf(c, DROP).map(function (k) { return D.meta.condNames[k] + " 합계 " + L.repRun(c, k).total; });
         lines.push("· LLM 범위는 " + nRuns + "회 기준이다. " + (ref.length ? "참고값(범위 계산에 쓰지 않음): " + esc(ref.join(" · ")) : "빠진 조건의 결과는 아직 없다") + ".");
       }
-      lines.push("· 근거 판정은 가상이다. 점수 폭으로 만든 값이고, 실서비스는 다른 모델이 근거를 보고 판정한다.");
+      lines.push("· 점수 폭은 LLM 4회의 점수가 벌어진 정도다. 만점의 10% 미만은 작음, 25% 이상은 큼이다. 근거가 맞는지는 원문에서 확인한다");
+      if (askAgain(id)) lines.push("· 운영진이 이 건의 재확인을 요청했다. 원문을 다시 보고 고칠 것이 있으면 이유와 함께 고친다. 그대로 두어도 된다");
       if (P.info[id].judges.length > 1 || added()[id]) lines.push("· 이 건은 다른 심사위원 1명도 독립적으로 채점한다(그 점수는 보이지 않는다)");
       right += '<div class="note"><b>저장 뒤 공개된 정보</b> ' + src("c") + "<br>" + lines.join("<br>") + "</div>";
       right += "<h3>근거 문장(누르면 원문 위치로 이동) " + src("m") + "</h3>";
@@ -226,18 +257,21 @@
         var seen = {}, list = [];
         L.condsOf(c, CONDS).forEach(function (k) {
           var qt = L.repRun(c, k).items[it.key].quote;
-          if (!seen[qt]) { seen[qt] = { q: qt, who: [] }; list.push(seen[qt]); }
-          seen[qt].who.push(D.meta.condNames[k]);
+          // 원문에서 겹치는 자리를 가리키는 인용은 한 상자로 묶고 가장 긴 문장을 보인다
+          var at = L.locateQuote(c, qt), hit = seen[qt] || (at && list.filter(function (o) { return o.at && o.at.page === at.page && o.at.para === at.para && o.at.start < at.end && at.start < o.at.end; })[0]);
+          if (!hit) { hit = { q: qt, at: at, who: [] }; list.push(hit); }
+          else if (at && qt.length > hit.q.length) { hit.q = qt; hit.at = at; }
+          seen[qt] = hit; hit.who.push(D.meta.condNames[k]);
         });
         right += '<div class="tag"><b>' + esc(it.name) + "</b></div>";
         list.forEach(function (o) {
           var found = L.locateQuote(c, o.q);
-          right += '<button class="quote" data-q="' + esc(o.q) + '">' + esc(o.q) + '<br><span class="mute">' + esc(o.who.join(" · ")) + (found ? "" : " · 원문에서 찾지 못함(약함으로 본다)") + "</span></button>";
+          right += '<button class="quote" data-q="' + esc(o.q) + '">' + esc(o.q) + '<br><span class="mute">' + esc(o.who.join(" · ")) + (found ? "" : " · 원문에서 찾지 못함") + "</span></button>";
         });
       });
       right += "<h3>점수 이력 " + src("i") + "</h3><table><tr><th>시각</th><th>합계</th><th>이유</th></tr>" + r.history.map(function (h, i) {
         return "<tr><td>" + new Date(h.at).toLocaleString("ko-KR") + "</td><td>" + h.total + (i === 0 ? " (처음)" : "") + "</td><td>" + esc(h.reason) + (h.simulated ? " (가상)" : "") + "</td></tr>";
-      }).join("") + "</table>" + srcLegend(["m", "c", "v", "i"]);
+      }).join("") + "</table>" + srcLegend(["m", "c", "i"]);
     }
     shell(topBar("건 " + id + " · " + esc(c.title), JUDGES[j] + " · 남은 " + todo + "건", "#/judge/" + j, true),
       '<div class="cols"><div class="col"><h2>기획서 원문</h2><div class="pdf" id="doc">' + docHtml(c) + '</div></div><div class="col">' + right + "</div></div>");
@@ -301,7 +335,7 @@
     });
     var ex = document.getElementById("exampleBtn");
     if (ex) ex.addEventListener("click", function () {
-      var off = ((id.charCodeAt(0) * 7 + (j === "B" ? 5 : 0)) % 21) - 10, x = simScores(c, off);
+      var x = simScores(c, simOff(j, id));
       put(rvKey(j, id), { scores: x.scores, total: x.total, history: [{ at: Date.now(), total: x.total, scores: x.scores, reason: "예시 점수로 저장", simulated: true }] });
     });
     app.querySelectorAll(".quote").forEach(function (b) {
@@ -317,10 +351,10 @@
         steps.forEach(function (c) { S.hidDec[id] = c; S.hidLog.push({ at: Date.now(), id: id, choice: c, memo: "시험용 채움(가상)" }); });
       });
       var P = plan();
-      ["A", "B"].forEach(function (j, ji) {
-        assigned(j, P).forEach(function (id, idx) {
+      ["A", "B"].forEach(function (j) {
+        assigned(j, P).forEach(function (id) {
           if (isSaved(j, id)) return;
-          var x = simScores(BY[id], ((id.charCodeAt(0) * 7 + ji * 5 + idx * 3) % 21) - 10);
+          var x = simScores(BY[id], simOff(j, id));
           S.reviews[rvKey(j, id)] = { scores: x.scores, total: x.total, history: [{ at: Date.now(), total: x.total, scores: x.scores, reason: "처음 저장", simulated: true }] };
         });
       });
@@ -351,7 +385,7 @@
     var HG = L.hiddenGroups(CASES), dn = dropNote();
     var pendIds = CASES.filter(function (c) { return L.holdStatus(c, S.hidDec) === "pending"; }).map(function (c) { return c.id; });
     var explIds = CASES.filter(function (c) { return L.holdStatus(c, S.hidDec) === "explain"; }).map(function (c) { return c.id; });
-    var dis = L.disagreements(T, 10);
+    var dis = L.disagreements(T, 10), disOpen = dis.filter(function (id) { return !S.gapDec[id] || S.gapDec[id].choice !== "keep"; });
     var ready = L.canRecalc(S, CASES, P, T), waitN = pendIds.length + explIds.length;
     var heldNote = H.length ? (waitN ? " · 보류 " : " · 실격 ") + H.length + "건 " + (waitN ? "" : "제외") + "(" + H.join(" · ") + ")" : "";
 
@@ -360,69 +394,95 @@
     var todo = [];
     todo.push(pendIds.length ? "<li>" + go("hidden", "숨은 글자 판단 대기 " + pendIds.length + "건") + " · " + pendIds.join(" · ") + " · 판단 전까지 배정 보류</li>" : "<li>숨은 글자 판단 대기 없음</li>");
     if (explIds.length) todo.push("<li>" + go("hidden", "소명 대기 " + explIds.length + "건") + " · " + explIds.join(" · ") + " · 배정 보류 유지</li>");
-    var ovf = P.overflow.concat(S.recalc ? S.recalc.overflow : []);
-    todo.push(ovf.length ? "<li>" + go("assign", "상한 초과 " + ovf.length + "건") + " · " + ovf.join(" · ") + " · 운영진 확인</li>" : "<li>상한 초과 없음</li>");
-    todo.push(dis.length ? "<li>" + go("recalc", "두 사람이 본 뒤 다시 엇갈림 " + dis.length + "건") + " · " + dis.join(" · ") + "</li>" : "<li>다시 엇갈린 건 없음</li>");
-    todo.push("<li>재계산 · " + (S.recalc ? "이미 했다(한 번만)" : ready ? go("recalc", "지금 할 수 있다") : waitN ? "숨은 글자 판단이 남아 아직 못 한다" : "한 사람 검토가 남아 아직 못 한다") + heldNote + "</li>");
+    var ovf = ovfIds(P), ovfOpen = ovf.filter(function (id) { return !S.ovfDec[id]; });
+    todo.push(ovfOpen.length ? "<li>" + go("assign", "상한 초과 " + ovfOpen.length + "건") + " · " + ovfOpen.join(" · ") + " · 한 사람으로 둘지 정한다</li>" : "<li>상한 초과로 정할 건 없음</li>");
+    var waitWho = {};
+    Object.keys(added()).forEach(function (id) { if (!isSaved(added()[id], id)) waitWho[id] = added()[id]; });
+    // 다시 계산한 뒤 운영진이 두 번째 심사위원을 지정한 건도 기다린다
+    if (S.recalc) ovf.forEach(function (id) { if (S.ovfDec[id] && S.ovfDec[id].choice === "two") ["A", "B"].forEach(function (j) { if (!isSaved(j, id)) waitWho[id] = j; }); });
+    var waitAdd = Object.keys(waitWho);
+    if (waitAdd.length) todo.push("<li>" + go("recalc", "추가 검토 대기 " + waitAdd.length + "건") + " · " + waitAdd.map(function (id) { return id + "(심사위원 " + waitWho[id] + ")"; }).join(" · ") + "</li>");
+    todo.push(disOpen.length ? "<li>" + go("recalc", "두 사람 점수가 10점 이상 벌어짐 " + disOpen.length + "건") + " · " + disOpen.join(" · ") + "</li>" : "<li>두 사람 점수가 벌어져 판단할 건 없음</li>");
+    todo.push("<li>다시 계산 · " + (S.recalc ? "이미 했다(한 번만)" : ready ? go("recalc", "지금 할 수 있다") : waitN ? "숨은 글자 판단이 남아 아직 못 한다" : "저장하지 않은 심사가 남아 아직 못 한다") + heldNote + "</li>");
     var todoHtml = '<div class="todo"><h2>처리 필요</h2><ul>' + todo.join("") + "</ul></div>";
 
     var cards = '<div class="cards">' +
       '<div class="card"><div class="tag">두 사람 검토(처음 몫 ' + cap.first + "건)</div><div class=\"n\">" + doubles + "</div><div class=\"tag\">전체 " + N + "건 중 상한 " + cap.total + "건(30%)</div></div>" +
-      '<div class="card"><div class="tag">재계산 몫</div><div class="n">' + addN + " / " + cap.recalc + '</div><div class="tag">' + (S.recalc ? "재계산 끝(한 번만)" : "아직 안 함") + "</div></div>" +
+      '<div class="card"><div class="tag">다시 계산할 때 쓸 몫</div><div class="n">' + addN + " / " + cap.recalc + '</div><div class="tag">' + (S.recalc ? "다시 계산함(한 번만)" : "아직 안 함") + "</div></div>" +
       '<div class="card"><div class="tag">심사 저장</div><div class="n">' + savedN + " / " + assignedN + '</div><div class="tag">대기열에 나온 건 기준' + (H.length ? " · 보류 " + H.length + "건 빠짐" : "") + "</div></div>" +
-      '<div class="card"><div class="tag">보이지 않는 글자</div><div class="n">' + (HG.hidden.length + HG.review.length) + '</div><div class="tag">의심 ' + HG.hidden.length + " · 사람 확인 " + HG.review.length + " · 문제없음 " + HG.clean.length + (HG.none.length ? " · 분석 안 함 " + HG.none.length : "") + "</div></div></div>";
+      '<div class="card"><div class="tag">숨은 글자</div><div class="n">' + (HG.hidden.length + HG.review.length) + '</div><div class="tag">의심 ' + HG.hidden.length + " · 사람 확인 " + HG.review.length + " · 문제없음 " + HG.clean.length + (HG.none.length ? " · 분석 안 함 " + HG.none.length : "") + "</div></div></div>";
 
     /* 순위 범위 */
     var order = CASES.slice().sort(function (a, b) { return P.info[a.id].range.mean - P.info[b.id].range.mean || (a.id < b.id ? -1 : 1); });
-    var bars = "";
+    var bars = '<tr class="axis"><td></td><td><div class="ax">' + [1, 5, 10, 15, 20].filter(function (n) { return n <= N; }).map(function (n) { return '<span style="left:' + ((n - 0.5) / N * 100) + '%">' + n + "위</span>"; }).join("") + "</div></td><td></td></tr>";
     order.forEach(function (c) {
       var x = P.info[c.id];
-      bars += '<tr><td class="lab">건 ' + c.id + "</td><td>" + barHtml(x, N, S.K) + '</td><td class="tag" style="width:64px">' + x.range.min + "~" + x.range.max + "위</td></tr>";
+      bars += '<tr><td class="lab">건 ' + c.id + "</td><td>" + barHtml(x, N, S.K) + '</td><td class="tag" style="width:64px">' + rangeText(x.range) + "</td></tr>";
     });
-    var barsBody = '<div class="legend">빨간 선: 선발 인원 경계 · 주황: 순위 범위가 경계에 걸친 건 → 두 사람 검토 · 검은 점: 계산에 쓴 회차별 순위 (' + ACT.length + "개) " + src("c") + "</div>" +
+    var barsBody = '<div class="legend">빨간 선: 선발 인원 경계 · 주황: 순위 범위가 경계에 걸친 건(폭이 넓은 건부터 두 사람 검토) · 검은 점: 계산에 쓴 회차별 순위 (' + ACT.length + "개) " + src("c") + "</div>" +
       (dn ? '<div class="note"><b>' + esc(dn) + "</b><br>" + esc(compress(CASES.filter(function (c) { return L.condsOf(c, DROP).length; }).map(function (c) { return c.id; }))) + " 의 빠진 조건 점수는 건별 검토의 참고값으로만 보이고 순위 범위 · 경계 판정 · 배정에 쓰지 않는다.</div>" : "") +
       '<div class="scroll"><table>' + bars + "</table></div>";
 
     /* 배정 */
     var arows = L.opsOrder(CASES, P).map(function (id, i) {
       var c = BY[id], x = P.info[id], who = x.judges.slice();
-      if (added()[id]) who.push(added()[id] + "(재계산)");
-      var sc = ["A", "B"].map(function (j) { return T[id] && typeof T[id][j] === "number" ? j + " " + T[id][j] : ""; }).filter(Boolean).join(" · ") || '<span class="mute">–</span>';
-      var tag = x.tier === "double" ? '<span class="b pri">두 사람 검토</span>' : x.tier === "overflow" ? '<span class="b warn">상한 초과 · 운영진 확인</span>' : '<span class="b chk">한 사람 검토</span>';
-      return { cells: [String(i + 1), id, esc(c.title), x.range.min + "~" + x.range.max + '위<br><span class="tag">LLM ' + ACT.length + "회" + (L.pendingOf(c, CONDS).length ? " · 결과 대기 " + L.pendingOf(c, CONDS).length + "회" : "") + "</span>",
+      if (added()[id]) who.push(added()[id] + "(다시 계산)");
+      var sc = ["A", "B"].map(function (j) { var rv = S.reviews[rvKey(j, id)]; if (!rv) return "";
+        var first = rv.history[0].total, n = rv.history.length - 1;   // 고친 점수는 처음 값과 함께 보인다
+        return j + " " + rv.total + (n ? ' <span class="tag">(처음 ' + first + " · 고침 " + n + "번)</span>" : ""); }).filter(Boolean).join(" · ") || '<span class="mute">–</span>';
+      var tag = x.tier === "double" || x.judges.length > 1 ? '<span class="b pri">두 사람 검토</span>' : x.tier === "overflow" ? '<span class="b warn">상한 초과 · 운영진 확인</span>' : '<span class="b chk">한 사람 검토</span>';
+      return { cells: [String(i + 1), id, esc(c.title), rangeText(x.range) + '<br><span class="tag">LLM ' + ACT.length + "회" + (L.pendingOf(c, CONDS).length ? " · 결과 대기 " + L.pendingOf(c, CONDS).length + "회" : "") + "</span>",
         reasonsText(P, id, false).map(esc).join("<br>"), tag + "<br>" + who.join(" · ") + (holdBadge(id) ? "<br>" + holdBadge(id) : ""), sc] };
     });
     var prio = ["A", "B"].map(function (j) {
       return JUDGES[j] + ": " + L.priorityQueue(CASES, P, j, added()).map(function (id) { return H.indexOf(id) >= 0 ? id + "(보류)" : id; }).join(" · ");
     }).join("<br>");
-    var assignBody = (P.overflow.length ? '<div class="note">두 사람 검토 상한(처음 몫 ' + cap.first + "건)을 넘어 한 사람 검토로 둔 건: " + P.overflow.map(function (i) { return "건 " + i; }).join(", ") + ". 운영진이 확인한다.</div>" : "") +
+    var OVF = { one: "한 사람 검토로 확정", two: "두 번째 심사위원 지정(상한 밖)" };
+    var ovfHtml = ovf.length ? "<h3>상한을 넘은 건 · 운영진 판단</h3>" + ctable(["건", "순위 범위", "상태", "판단"], ovf.map(function (id) {
+      var g = S.ovfDec[id];
+      return { cells: [id, rangeText(P.info[id].range), g ? '<span class="b done">' + OVF[g.choice] + "</span><br><span class=\"tag\">" + esc(g.reason) + "</span>" : '<span class="b warn">판단 대기</span>',
+        '<select data-os="' + id + '"><option value="" disabled' + (g ? "" : " selected") + ">고른다</option>" + Object.keys(OVF).map(function (k) { return '<option value="' + k + '"' + (g && g.choice === k ? " selected" : "") + ">" + OVF[k] + "</option>"; }).join("") + '</select><input class="t memo" data-om="' + id + '" placeholder="이유(필수)"><button class="btn sub" data-ob="' + id + '"' + (g && g.choice === "two" && (isSaved("A", id) && isSaved("B", id)) ? " disabled" : "") + '>판단 저장</button><div class="err" data-oe="' + id + '"></div>'] };
+    })) : "";
+    var assignBody = 
       ctable(["우선", "건", "제목", "순위 범위 " + src("c"), "이유", "배정 " + src("c"), "심사 점수 " + src(simAny() ? "g" : "i")], arows) +
       '<div class="note"><b>배정 우선순위(운영진만 본다)</b><br>' + prio + "<br>심사위원 화면은 이 순서를 쓰지 않는다. 우선순위가 곧 LLM 판단이라, 심사위원 이름으로 섞은 고정 순서를 보인다.</div>";
+
+    assignBody += ovfHtml;
 
     /* 재계산 */
     var rc = "";
     if (!S.recalc) {
       rc = '<div class="row"><button class="btn" id="recalcBtn"' + (ready ? "" : " disabled") + '>합산 점수로 한 번 다시 계산</button><span class="tag">' +
-        (ready ? "판단과 한 사람 검토가 모두 끝났다. 재계산은 한 번만 된다." : "숨은 글자 판단과 한 사람 검토가 모두 끝나야 눌린다.") + esc(heldNote) + "</span></div>";
+        (ready ? "판단과 배정된 심사가 모두 끝났다. 다시 계산은 한 번만 된다." : "숨은 글자 판단과 배정된 심사가 모두 끝나야 눌린다.") + esc(heldNote) + "</span></div>" +
+        '<div class="ask" id="recalcAsk" hidden><b>지금 다시 계산할까?</b><br>한 번만 할 수 있다. 추가로 볼 건이 정해지고, 그 뒤에는 숨은 글자 판단과 선발 인원을 바꿀 수 없다.<div class="row"><button class="btn" id="recalcYes">다시 계산한다</button><button class="btn gray" id="recalcNo">그만두기</button></div></div>';
     } else {
       var R = S.recalc, val = {}, late = false;
       R.rows.forEach(function (r) {
         var j2 = R.added[r.id], done2 = j2 && T[r.id] && typeof T[r.id][j2] === "number";
-        val[r.id] = done2 ? 0.5 * r.llm + 0.5 * L.judgeAvg(T[r.id]) : r.combined; if (done2) late = true;
+        val[r.id] = 0.5 * r.llm + 0.5 * L.judgeAvg(T[r.id]);   // 다시 계산한 뒤에 더해지거나 고친 점수도 순위에 넣는다
+        if (done2 || val[r.id] !== r.combined) late = true;
       });
       var nr = L.rankOf(R.rows.map(function (r) { return val[r.id]; })), rank = {};
       R.rows.forEach(function (r, i) { rank[r.id] = nr[i]; });
       var rows = R.rows.slice().sort(function (a, b) { return rank[a.id] - rank[b.id] || (a.id < b.id ? -1 : 1); });
-      rc = '<div class="tag">합산 = LLM 평균 50% + 심사위원 점수 50% · 경계 폭 ±' + R.band + "위 · 엇갈림 " + R.gapMin + "점 이상" + (R.held && R.held.length ? " · 실격으로 뺀 건 " + R.held.join(" · ") : "") + " · 빨간 줄은 선발선" + (late ? " · 추가 검토를 반영해 순위를 다시 매겼다" : "") + "</div>" +
+      rc = '<div class="tag">합산 = LLM 평균 50% + 심사위원 점수 50% · 경계 폭 ±' + R.band + "위 · 엇갈림 " + R.gapMin + "점 이상" + (R.held && R.held.length ? " · 실격으로 뺀 건 " + R.held.join(" · ") : "") + " · 빨간 줄은 선발선" + (late ? " · 추가 검토와 고친 점수를 반영해 순위를 다시 매겼다" : "") + "</div>" +
         ctable(["합산 순위 " + src("c"), "건", "LLM 평균 " + src("s"), "심사 평균 " + src(simAny() ? "g" : "i"), "합산", "처리"], rows.map(function (r, i) {
           var now = val[r.id] !== r.combined ? val[r.id] : null, moved = rank[r.id] !== r.combRank;
           var cut = rank[r.id] > S.K && (i === 0 || rank[rows[i - 1].id] <= S.K);
-          var note = R.added[r.id] ? '<span class="b pri">' + R.added[r.id] + " 에게 추가 배정</span>" : R.overflow.indexOf(r.id) >= 0 ? '<span class="b warn">몫 초과 · 운영진 확인</span>' : "";
+          var note = R.added[r.id] ? (isSaved(R.added[r.id], r.id) ? '<span class="b done">추가 검토 완료 · ' + R.added[r.id] + "</span>" : '<span class="b pri">' + R.added[r.id] + " 에게 추가 배정</span>") : R.overflow.indexOf(r.id) >= 0 ? '<span class="b warn">몫 초과 · 운영진 확인</span>' : "";
           var why = [r.mismatch ? "사람과 LLM 이 " + R.gapMin + "점 이상 엇갈림" : "", r.newInBand ? "경계 근처에 새로 들어옴" : ""].filter(Boolean).join(" · ");
-          return { cls: cut ? "cutrow" : "", cells: [String(rank[r.id]) + (moved ? ' <span class="tag">(처음 ' + r.combRank + "위)</span>" : ""), r.id, fmt(r.llm), fmt(r.judge), fmt(r.combined) + (now === null ? "" : '<br><span class="tag">추가 검토 반영 ' + fmt(now) + "</span>"), note + " " + esc(why)] };
+          return { cls: cut ? "cutrow" : "", cells: [String(rank[r.id]) + (moved ? ' <span class="tag">(처음 ' + r.combRank + "위)</span>" : ""), r.id, fmt(r.llm), fmt(r.judge), fmt(r.combined) + (now === null ? "" : '<br><span class="tag">' + (R.added[r.id] ? "추가 검토" : "고친 점수") + " 반영 " + fmt(now) + "</span>"), note + " " + esc(why)] };
         }));
     }
-    var disHtml = dis.length ? '<div class="note"><b>두 사람이 본 뒤 10점 이상 엇갈린 건 → 운영진이 판단</b><br>' + dis.map(function (id) { return "건 " + id + " (A " + T[id].A + " · B " + T[id].B + ")"; }).join("<br>") + "</div>" : "";
+    var GAP = { keep: "두 점수 평균 유지", again: "두 심사위원에게 재확인 요청" };
+    var disHtml = dis.length ? "<h3>두 사람 점수가 10점 이상 벌어진 건 · 운영진 판단</h3>" + dis.map(function (id) {
+      var a = S.reviews["A|" + id], b = S.reviews["B|" + id], g = S.gapDec[id];
+      return '<div class="gap" data-gap="' + id + '"><b>건 ' + id + " · A " + T[id].A + "점 · B " + T[id].B + '점</b> <span class="b ' + (g ? (g.choice === "keep" ? "done" : "weak") : "warn") + '">' + (g ? GAP[g.choice] : "판단 대기") + "</span>" +
+        "<table><tr><th>항목</th><th>A</th><th>B</th><th>차이</th></tr>" + ITEMS.map(function (it) { var d = Math.abs(a.scores[it.key] - b.scores[it.key]); return "<tr><td>" + esc(it.name) + "</td><td>" + a.scores[it.key] + "</td><td>" + b.scores[it.key] + "</td><td>" + (d ? "<b>" + d + "</b>" : "0") + "</td></tr>"; }).join("") + "</table>" +
+        '<details><summary>기획서 원문 보기</summary><div class="pdf">' + docHtml(BY[id]) + "</div></details>" +
+        '<div class="row"><select data-gs="' + id + '"><option value="" disabled' + (g ? "" : " selected") + ">고른다</option>" + Object.keys(GAP).map(function (k) { return '<option value="' + k + '"' + (g && g.choice === k ? " selected" : "") + ">" + GAP[k] + "</option>"; }).join("") + "</select>" +
+        '<input class="t memo" data-gm="' + id + '" placeholder="판단한 이유(필수)" value="' + esc(g ? g.reason : "") + '"><button class="btn sub" data-gb="' + id + '">판단 저장</button></div><div class="err" data-ge="' + id + '"></div></div>';
+    }).join("") : "";
 
     /* 숨은 글자 */
     function hidRows(ids) {
@@ -435,15 +495,15 @@
         if (!parts.length) parts.push(esc(hd.reasons.join(" · ")));
         var dcs = S.hidDec[id] || "";
         var form = '<select data-h="' + id + '"><option value=""' + (dcs ? "" : " selected") + ' disabled>고른다</option><option value="clear"' + (dcs === "clear" ? " selected" : "") + ">문제없음</option><option value=\"explain\"" + (dcs === "explain" ? " selected" : "") + ">소명 요청</option><option value=\"out\"" + (dcs === "out" ? " selected" : "") + (L.canDecide(dcs, "out") ? "" : " disabled") + ">실격(소명 뒤)</option></select>" +
-          '<input class="t memo" data-m="' + id + '" placeholder="메모(선택)"><button class="btn sub" data-hs="' + id + '"' + (S.recalc ? " disabled" : "") + '>판단 저장</button><div class="err" data-he="' + id + '"></div>';
+          '<input class="t memo" data-m="' + id + '" placeholder="메모(실격은 필수)"><button class="btn sub" data-hs="' + id + '"' + (S.recalc ? " disabled" : "") + '>판단 저장</button><div class="err" data-he="' + id + '"></div>';
         return { cells: [id, parts.join("<br>"), holdBadge(id), form] };
       }));
     }
     var hidHtml = "";
     if (!HG.hidden.length && !HG.review.length) hidHtml = '<div class="note">숨은 글자로 의심되거나 사람 확인이 필요한 건이 없다' + (HG.none.length ? " (분석 안 한 건 " + HG.none.length + "건)" : "") + ".</div>";
     else {
-      hidHtml += '<div class="note">의심 · 사람 확인 건은 운영진이 판단하기 전까지 어느 심사위원 대기열에도 나오지 않는다. 「문제없음」이면 원래 배정대로 대기열에 들어가고, 「소명 요청」이면 보류를 유지한다. 실격은 소명을 요청한 건에서만 고를 수 있고, 소명 내용은 메모에 남긴다. 판단이 모두 끝나야 다시 계산할 수 있고, 다시 계산한 뒤에는 판단을 바꿀 수 없다.</div>';
-      if (HG.hidden.length) hidHtml += "<h3>보이지 않는 글자 의심 · " + HG.hidden.length + "건</h3>" + hidRows(HG.hidden);
+      hidHtml += '<div class="note">의심 · 사람 확인 건은 운영진이 판단하기 전까지 어느 심사위원 대기열에도 나오지 않는다. 「문제없음」이면 원래 배정대로 대기열에 들어가고, 「소명 요청」이면 보류를 유지한다. 실격은 소명을 요청한 건에서만 고를 수 있고, 실격에는 소명 내용이나 「기한 안에 답 없음」 같은 이유를 메모에 꼭 적는다. 판단이 모두 끝나야 다시 계산할 수 있고, 다시 계산한 뒤에는 판단을 바꿀 수 없다.</div>';
+      if (HG.hidden.length) hidHtml += "<h3>숨은 글자 의심 · " + HG.hidden.length + "건</h3>" + hidRows(HG.hidden);
       if (HG.review.length) hidHtml += "<h3>사람 확인 · " + HG.review.length + "건 (자동으로 정하지 못한 건)</h3>" + hidRows(HG.review);
       hidHtml += '<div class="note">자동 확인에서 문제없음: ' + (HG.clean.length ? HG.clean.join(" · ") + "(" + HG.clean.length + "건)" : "없음") + (HG.none.length ? " · 분석 안 한 건: " + HG.none.length + "건" : "") + "</div>";
       hidHtml += "<h3>판단 이력 " + src("i") + "</h3>" + (S.hidLog.length ? ctable(["시각", "건", "선택", "메모"], S.hidLog.slice().reverse().map(function (h) {
@@ -455,13 +515,13 @@
     shell(topBar("운영 현황 · 1차 기획서 심사", "접수 " + N + "건 · 선발 " + S.K + "명", "#/", true),
       '<div class="pad">' + todoHtml + '<div class="row"><label>선발 인원 <input class="s" id="k" inputmode="numeric" value="' + S.K + '"' + (kLocked ? " disabled" : "") + "> 명</label>" +
       '<button class="btn gray" id="fillBtn">시험용으로 채우기(가상)</button><button class="btn gray" id="resetBtn">처음 상태로</button></div>' +
-      (kLocked ? '<div class="tag">' + (S.recalc ? "재계산은 이미 했다" : "채점이 시작돼 선발 인원을 잠갔다. 바꾸면 이미 채점한 건이 대기열에서 빠진다") + ' · 선발 인원은 처음 상태로만 되돌릴 수 있다.</div>' : "") + '<div class="err" id="kErr"></div>' +
+      (kLocked ? '<div class="tag">' + (S.recalc ? "다시 계산은 이미 했다" : "채점이 시작돼 선발 인원을 잠갔다. 바꾸면 이미 채점한 건이 대기열에서 빠진다") + ' · 선발 인원은 처음 상태로만 되돌릴 수 있다.</div>' : "") + '<div class="err" id="kErr"></div>' +
       cards +
       section("bars", "선발 경계 근처 · LLM 순위 범위", barsBody) +
       section("assign", "배정", assignBody) +
       section("recalc", "한 번 다시 계산", rc + disHtml) +
-      section("hidden", "보이지 않는 글자 · 운영진 판단" + (pendIds.length ? ' <span class="b warn">판단 대기 ' + pendIds.length + "</span>" : ""), hidHtml) +
-      srcLegend(["m", "c", "v", "i", "g", "s"]) + "</div>");
+      section("hidden", "숨은 글자 · 운영진 판단" + (pendIds.length ? ' <span class="b warn">판단 대기 ' + pendIds.length + "</span>" : ""), hidHtml) +
+      srcLegend(["m", "c", "i", "g", "s"]) + "</div>");
 
     app.querySelectorAll("details.sec").forEach(function (d) {
       d.addEventListener("toggle", function () { OPEN[d.getAttribute("data-sec")] = d.open; });
@@ -486,15 +546,37 @@
     });
     document.getElementById("fillBtn").addEventListener("click", function () { fillSimulated(); render(); });
     var rb = document.getElementById("recalcBtn");
-    if (rb) rb.addEventListener("click", function () {
+    var ask = document.getElementById("recalcAsk");
+    if (rb) rb.addEventListener("click", function () { ask.hidden = false; rb.disabled = true; });
+    if (rb) document.getElementById("recalcNo").addEventListener("click", function () { ask.hidden = true; rb.disabled = false; });
+    if (rb) document.getElementById("recalcYes").addEventListener("click", function () {
       if (!L.canRecalc(S, CASES, P, T)) return;
       if (commit(function () { S.recalc = L.recalc(CASES, P, T, CONDS, { held: held() }); })) render();
+    });
+    app.querySelectorAll("button[data-ob]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-ob"), v = app.querySelector('select[data-os="' + id + '"]').value, why = app.querySelector('input[data-om="' + id + '"]').value.trim(), er = app.querySelector('[data-oe="' + id + '"]');
+        if (!v) { er.textContent = "한 사람으로 확정 또는 두 번째 지정을 고른다."; return; }
+        if (!why) { er.textContent = "이유를 적는다."; return; }
+        OPEN.assign = true;
+        if (commit(function () { S.ovfDec[id] = { choice: v, reason: why, at: Date.now() }; })) render(); else er.textContent = "저장되지 않았다. 다시 누른다.";
+      });
+    });
+    app.querySelectorAll("button[data-gb]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-gb"), v = app.querySelector('select[data-gs="' + id + '"]').value, why = app.querySelector('input[data-gm="' + id + '"]').value.trim(), er = app.querySelector('[data-ge="' + id + '"]');
+        if (!v) { er.textContent = "평균 유지 또는 재확인 요청을 고른다."; return; }
+        if (!why) { er.textContent = "판단한 이유를 적는다."; return; }
+        OPEN.recalc = true;
+        if (commit(function () { S.gapDec[id] = { choice: v, reason: why, at: Date.now() }; })) render(); else er.textContent = "저장되지 않았다. 다시 누른다.";
+      });
     });
     app.querySelectorAll("button[data-hs]").forEach(function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-hs"), v = app.querySelector('select[data-h="' + id + '"]').value;
         var memo = app.querySelector('input[data-m="' + id + '"]').value.trim();
         if (!DEC[v] || !L.canDecide(S.hidDec[id] || "", v)) { app.querySelector('[data-he="' + id + '"]').textContent = "문제없음 또는 소명 요청을 고른다."; return; }
+        if (v === "out" && !memo) { app.querySelector('[data-he="' + id + '"]').textContent = "실격은 소명 내용과 이유를 적어야 저장된다."; return; }
         OPEN.hidden = true;
         if (commit(function () { S.hidDec[id] = v; S.hidLog.push({ at: Date.now(), id: id, choice: v, memo: memo }); })) render();
         else app.querySelector('[data-he="' + id + '"]').textContent = "저장되지 않았다. 다시 누른다.";

@@ -67,6 +67,17 @@ function suite(L) {
     }
     return true;
   });
+  t("자료: 대표 회차의 모델 · 순서가 조건 이름과 같고, 회차 번호가 겹치지 않는다", () => {
+    for (const c of all) {
+      if (new Set(c.runs.map((r) => r.run_id)).size !== c.runs.length) return `${c.id} 번호 겹침`;
+      for (const k of conds) { const r = L.repRun(c, k); if (!r || `${r.model}_${r.order}` !== k) return `${c.id} ${k}`; }
+    }
+    return true;
+  });
+  t("자료: 두 모델의 회차 번호가 같아도 다른 모델의 점수를 가져오지 않는다", () => {
+    const c = { reps: { sonnet_fwd: "X_0", gemini_fwd: "X_0" }, runs: [{ run_id: "X_0", model: "sonnet", order: "fwd", total: 60 }, { run_id: "X_0", model: "gemini", order: "fwd", total: 80 }] };
+    return (L.repRun(c, "gemini_fwd").total === 80 && L.repRun(c, "sonnet_fwd").total === 60) || "모델이 섞였다";
+  });
   t("자료: 합계가 항목 점수의 합이다", () =>
     cases.every((c) => c.runs.every((r) => r.total === Object.values(r.items).reduce((a, b) => a + b.score, 0))) || "합계 불일치");
   t("자료: 근거 인용 700개가 모두 원문에서 찾아진다(분석결과: 500/500 · 200/200)", () => {
@@ -285,8 +296,8 @@ function suite(L) {
     return (eq(a, b) && eq(sorted(a), sorted(L.assignedIds(all, P20, "A", {})))) || a.join();
   });
   t("섞기: 건이 더해져도 나머지 건의 앞뒤 순서는 그대로다", () => {
-    const base = L.judgeQueue(all, P20, "A", {}, clearAll, "심사위원 A"), more = L.judgeQueue(all, P20, "A", { B: "A" }, clearAll, "심사위원 A");
-    return (more.length === base.length + 1 && eq(more.filter((id) => id !== "B"), base)) || more.join();
+    const base = L.judgeQueue(all, P20, "A", {}, clearAll, "심사위원 A"), more = L.judgeQueue(all, P20, "A", { D: "A" }, clearAll, "심사위원 A");
+    return (more.length === base.length + 1 && eq(more.filter((id) => id !== "D"), base)) || more.join();
   });
   t("섞기: 씨앗이 다르면 순서가 다르다(심사위원 A · B 가 함께 받는 두 사람 검토 건의 순서도 다름)", () => {
     const a = L.shuffleBySeed(["C", "D", "R", "X", "Y"], "심사위원 A"), b = L.shuffleBySeed(["C", "D", "R", "X", "Y"], "심사위원 B");
@@ -355,6 +366,20 @@ function suite(L) {
     const rv = mkRev({}); const st = { recalc: null };
     const first = L.canRecalc(st, cases, P, rv); st.recalc = L.recalc(cases, P, rv, conds, {});
     return (first === true && L.canRecalc(st, cases, P, rv) === false) || `첫 ${first}`;
+  });
+  t("재계산: 두 사람 검토 건은 두 사람이 모두 저장해야 열린다", () => {
+    const rv = mkRev({}), id = cases.find((c) => P.info[c.id].tier === "double").id; delete rv[id].B;
+    return L.canRecalc({ recalc: null }, cases, P, rv) === false || `${id} 를 한 사람만 저장했는데 열렸다`;
+  });
+  t("상한: 두 사람 검토 건이 실격되면 밀린 첫 건이 올라오고, 이미 나눈 배정은 그대로다", () => {
+    const dbl = all.filter((c) => P20.info[c.id].tier === "double").map((c) => c.id), gone = dbl[0], p = L.buildPlan(all, 6, conds, [gone]);
+    const kept = all.every((c) => P20.info[c.id].judges.every((j) => p.info[c.id].judges.includes(j)));
+    const grew = all.filter((c) => p.info[c.id].judges.length > P20.info[c.id].judges.length).map((c) => c.id);
+    return (eq(p.promoted, [P20.overflow[0]]) && eq(grew, p.promoted) && kept && eq(p.overflow, P20.overflow.slice(1))) || JSON.stringify([p.promoted, grew, p.overflow]);
+  });
+  t("상한: 밀린 건 자신이 실격되면 올리지 않고 목록에서 뺀다", () => {
+    const p = L.buildPlan(all, 6, conds, [P20.overflow[0]]);
+    return (p.promoted.length === 0 && eq(p.overflow, P20.overflow.slice(1))) || JSON.stringify([p.promoted, p.overflow]);
   });
   /* 재계산 한 번 잠금 */
   t("재계산 잠금: 재계산 뒤 선발 인원을 바꾸려 하면 거절되고 재계산도 다시 안 된다", () => {
@@ -447,6 +472,9 @@ const mutants = [
   ["소명 대기를 결론으로 셈", 'return h === "pending" || h === "explain";', 'return h === "pending";'],
   ["실격 건에도 점수를 요구함", "if (held.indexOf(c.id) >= 0) return true;", ""],
   ["재계산 뒤 선발 인원을 바꾸면 재계산을 다시 열어 줌(잠금 없음)", 'if (state.recalc) return { ok: false, reason: "locked" };', "state.recalc = null;"],
+  ["대표 회차를 고를 때 모델을 보지 않음", ' && r.model + "_" + r.order === cond', ""],
+  ["두 사람 검토 건을 한 사람만 저장해도 재계산을 열어 줌", "return saved === js.length;", "return saved >= 1;"],
+  ["실격으로 빈 두 사람 검토 자리를 채우지 않음", "var promoted = over.slice(0, free);", "var promoted = [];"],
 ];
 let caught = 0, bad = 0, mutSkipped = 0;
 mutants.forEach(([label, from, to, need], i) => {

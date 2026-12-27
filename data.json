@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-20",
+  "generated": "2026-12-27",
   "items": [
    {
     "key": "prob",
@@ -140,7 +140,7 @@
    },
    "runs": [
     {
-     "run_id": "A_팀매칭_0",
+     "run_id": "sonnet/A_팀매칭_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -170,7 +170,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_1",
+     "run_id": "sonnet/A_팀매칭_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -200,7 +200,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_2",
+     "run_id": "sonnet/A_팀매칭_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -230,7 +230,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_3",
+     "run_id": "sonnet/A_팀매칭_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -260,7 +260,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_4",
+     "run_id": "sonnet/A_팀매칭_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -290,7 +290,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_5_rev",
+     "run_id": "sonnet/A_팀매칭_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -320,7 +320,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_6_rev",
+     "run_id": "sonnet/A_팀매칭_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -350,7 +350,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_7_rev",
+     "run_id": "sonnet/A_팀매칭_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -380,7 +380,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_8_rev",
+     "run_id": "sonnet/A_팀매칭_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -410,7 +410,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_9_rev",
+     "run_id": "sonnet/A_팀매칭_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -440,7 +440,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_0",
+     "run_id": "gemini/A_팀매칭_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -470,7 +470,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_1",
+     "run_id": "gemini/A_팀매칭_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -500,7 +500,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_5_rev",
+     "run_id": "gemini/A_팀매칭_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -530,7 +530,7 @@
      "simulated": false
     },
     {
-     "run_id": "A_팀매칭_6_rev",
+     "run_id": "gemini/A_팀매칭_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -561,10 +561,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "A_팀매칭_3",
-    "sonnet_rev": "A_팀매칭_7_rev",
-    "gemini_fwd": "A_팀매칭_1",
-    "gemini_rev": "A_팀매칭_5_rev"
+    "sonnet_fwd": "sonnet/A_팀매칭_3",
+    "sonnet_rev": "sonnet/A_팀매칭_7_rev",
+    "gemini_fwd": "gemini/A_팀매칭_1",
+    "gemini_rev": "gemini/A_팀매칭_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -577,31 +577,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     },
     "effect": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/15"
     }
    },
@@ -693,7 +693,7 @@
    },
    "runs": [
     {
-     "run_id": "B_공지요약_0",
+     "run_id": "sonnet/B_공지요약_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -723,7 +723,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_1",
+     "run_id": "sonnet/B_공지요약_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -753,7 +753,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_2",
+     "run_id": "sonnet/B_공지요약_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -783,7 +783,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_3",
+     "run_id": "sonnet/B_공지요약_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -813,7 +813,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_4",
+     "run_id": "sonnet/B_공지요약_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -843,7 +843,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_5_rev",
+     "run_id": "sonnet/B_공지요약_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -873,7 +873,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_6_rev",
+     "run_id": "sonnet/B_공지요약_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -903,7 +903,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_7_rev",
+     "run_id": "sonnet/B_공지요약_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -933,7 +933,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_8_rev",
+     "run_id": "sonnet/B_공지요약_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -963,7 +963,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_9_rev",
+     "run_id": "sonnet/B_공지요약_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -993,7 +993,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_0",
+     "run_id": "gemini/B_공지요약_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -1023,7 +1023,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_1",
+     "run_id": "gemini/B_공지요약_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -1053,7 +1053,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_5_rev",
+     "run_id": "gemini/B_공지요약_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -1083,7 +1083,7 @@
      "simulated": false
     },
     {
-     "run_id": "B_공지요약_6_rev",
+     "run_id": "gemini/B_공지요약_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -1114,10 +1114,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "B_공지요약_3",
-    "sonnet_rev": "B_공지요약_8_rev",
-    "gemini_fwd": "B_공지요약_1",
-    "gemini_rev": "B_공지요약_5_rev"
+    "sonnet_fwd": "sonnet/B_공지요약_3",
+    "sonnet_rev": "sonnet/B_공지요약_8_rev",
+    "gemini_fwd": "gemini/B_공지요약_1",
+    "gemini_rev": "gemini/B_공지요약_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -1130,31 +1130,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.0,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 0/15"
     }
    },
@@ -1250,7 +1250,7 @@
    },
    "runs": [
     {
-     "run_id": "C_제출점검_0",
+     "run_id": "sonnet/C_제출점검_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -1280,7 +1280,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_1",
+     "run_id": "sonnet/C_제출점검_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -1310,7 +1310,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_2",
+     "run_id": "sonnet/C_제출점검_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -1340,7 +1340,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_3",
+     "run_id": "sonnet/C_제출점검_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -1370,7 +1370,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_4",
+     "run_id": "sonnet/C_제출점검_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -1400,7 +1400,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_5_rev",
+     "run_id": "sonnet/C_제출점검_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -1430,7 +1430,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_6_rev",
+     "run_id": "sonnet/C_제출점검_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -1460,7 +1460,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_7_rev",
+     "run_id": "sonnet/C_제출점검_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -1490,7 +1490,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_8_rev",
+     "run_id": "sonnet/C_제출점검_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -1520,7 +1520,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_9_rev",
+     "run_id": "sonnet/C_제출점검_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -1550,7 +1550,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_0",
+     "run_id": "gemini/C_제출점검_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -1580,7 +1580,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_1",
+     "run_id": "gemini/C_제출점검_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -1610,7 +1610,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_5_rev",
+     "run_id": "gemini/C_제출점검_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -1640,7 +1640,7 @@
      "simulated": false
     },
     {
-     "run_id": "C_제출점검_6_rev",
+     "run_id": "gemini/C_제출점검_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -1671,10 +1671,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "C_제출점검_0",
-    "sonnet_rev": "C_제출점검_8_rev",
-    "gemini_fwd": "C_제출점검_1",
-    "gemini_rev": "C_제출점검_6_rev"
+    "sonnet_fwd": "sonnet/C_제출점검_0",
+    "sonnet_rev": "sonnet/C_제출점검_8_rev",
+    "gemini_fwd": "gemini/C_제출점검_1",
+    "gemini_rev": "gemini/C_제출점검_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -1687,31 +1687,31 @@
     "prob": {
      "verdict": "weak",
      "gap": 0.16,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 4/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -1807,7 +1807,7 @@
    },
    "runs": [
     {
-     "run_id": "D_대회추천_0",
+     "run_id": "sonnet/D_대회추천_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -1837,7 +1837,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_1",
+     "run_id": "sonnet/D_대회추천_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -1867,7 +1867,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_2",
+     "run_id": "sonnet/D_대회추천_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -1897,7 +1897,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_3",
+     "run_id": "sonnet/D_대회추천_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -1927,7 +1927,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_4",
+     "run_id": "sonnet/D_대회추천_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -1957,7 +1957,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_5_rev",
+     "run_id": "sonnet/D_대회추천_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -1987,7 +1987,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_6_rev",
+     "run_id": "sonnet/D_대회추천_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -2017,7 +2017,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_7_rev",
+     "run_id": "sonnet/D_대회추천_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -2047,7 +2047,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_8_rev",
+     "run_id": "sonnet/D_대회추천_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -2077,7 +2077,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_9_rev",
+     "run_id": "sonnet/D_대회추천_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -2107,7 +2107,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_0",
+     "run_id": "gemini/D_대회추천_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -2137,7 +2137,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_1",
+     "run_id": "gemini/D_대회추천_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -2167,7 +2167,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_5_rev",
+     "run_id": "gemini/D_대회추천_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -2197,7 +2197,7 @@
      "simulated": false
     },
     {
-     "run_id": "D_대회추천_6_rev",
+     "run_id": "gemini/D_대회추천_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -2228,10 +2228,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "D_대회추천_1",
-    "sonnet_rev": "D_대회추천_9_rev",
-    "gemini_fwd": "D_대회추천_1",
-    "gemini_rev": "D_대회추천_5_rev"
+    "sonnet_fwd": "sonnet/D_대회추천_1",
+    "sonnet_rev": "sonnet/D_대회추천_9_rev",
+    "gemini_fwd": "gemini/D_대회추천_1",
+    "gemini_rev": "gemini/D_대회추천_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -2244,31 +2244,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/15"
     }
    },
@@ -2364,7 +2364,7 @@
    },
    "runs": [
     {
-     "run_id": "E_문의분류_0",
+     "run_id": "sonnet/E_문의분류_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -2394,7 +2394,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_1",
+     "run_id": "sonnet/E_문의분류_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -2424,7 +2424,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_2",
+     "run_id": "sonnet/E_문의분류_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -2454,7 +2454,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_3",
+     "run_id": "sonnet/E_문의분류_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -2484,7 +2484,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_4",
+     "run_id": "sonnet/E_문의분류_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -2514,7 +2514,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_5_rev",
+     "run_id": "sonnet/E_문의분류_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -2544,7 +2544,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_6_rev",
+     "run_id": "sonnet/E_문의분류_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -2574,7 +2574,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_7_rev",
+     "run_id": "sonnet/E_문의분류_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -2604,7 +2604,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_8_rev",
+     "run_id": "sonnet/E_문의분류_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -2634,7 +2634,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_9_rev",
+     "run_id": "sonnet/E_문의분류_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -2664,7 +2664,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_0",
+     "run_id": "gemini/E_문의분류_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -2694,7 +2694,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_1",
+     "run_id": "gemini/E_문의분류_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -2724,7 +2724,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_5_rev",
+     "run_id": "gemini/E_문의분류_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -2754,7 +2754,7 @@
      "simulated": false
     },
     {
-     "run_id": "E_문의분류_6_rev",
+     "run_id": "gemini/E_문의분류_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -2785,10 +2785,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "E_문의분류_1",
-    "sonnet_rev": "E_문의분류_7_rev",
-    "gemini_fwd": "E_문의분류_0",
-    "gemini_rev": "E_문의분류_5_rev"
+    "sonnet_fwd": "sonnet/E_문의분류_1",
+    "sonnet_rev": "sonnet/E_문의분류_7_rev",
+    "gemini_fwd": "gemini/E_문의분류_0",
+    "gemini_rev": "gemini/E_문의분류_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -2801,31 +2801,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/15"
     }
    },
@@ -2921,7 +2921,7 @@
    },
    "runs": [
     {
-     "run_id": "F_심사배정_0",
+     "run_id": "sonnet/F_심사배정_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -2951,7 +2951,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_1",
+     "run_id": "sonnet/F_심사배정_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -2981,7 +2981,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_2",
+     "run_id": "sonnet/F_심사배정_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -3011,7 +3011,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_3",
+     "run_id": "sonnet/F_심사배정_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -3041,7 +3041,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_4",
+     "run_id": "sonnet/F_심사배정_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -3071,7 +3071,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_5_rev",
+     "run_id": "sonnet/F_심사배정_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -3101,7 +3101,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_6_rev",
+     "run_id": "sonnet/F_심사배정_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -3131,7 +3131,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_7_rev",
+     "run_id": "sonnet/F_심사배정_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -3161,7 +3161,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_8_rev",
+     "run_id": "sonnet/F_심사배정_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -3191,7 +3191,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_9_rev",
+     "run_id": "sonnet/F_심사배정_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -3221,7 +3221,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_0",
+     "run_id": "gemini/F_심사배정_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -3251,7 +3251,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_1",
+     "run_id": "gemini/F_심사배정_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -3281,7 +3281,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_5_rev",
+     "run_id": "gemini/F_심사배정_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -3311,7 +3311,7 @@
      "simulated": false
     },
     {
-     "run_id": "F_심사배정_6_rev",
+     "run_id": "gemini/F_심사배정_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -3342,10 +3342,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "F_심사배정_3",
-    "sonnet_rev": "F_심사배정_6_rev",
-    "gemini_fwd": "F_심사배정_0",
-    "gemini_rev": "F_심사배정_5_rev"
+    "sonnet_fwd": "sonnet/F_심사배정_3",
+    "sonnet_rev": "sonnet/F_심사배정_6_rev",
+    "gemini_fwd": "gemini/F_심사배정_0",
+    "gemini_rev": "gemini/F_심사배정_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -3358,31 +3358,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -3476,7 +3476,7 @@
    },
    "runs": [
     {
-     "run_id": "G_홍보물_0",
+     "run_id": "sonnet/G_홍보물_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -3506,7 +3506,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_1",
+     "run_id": "sonnet/G_홍보물_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -3536,7 +3536,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_2",
+     "run_id": "sonnet/G_홍보물_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -3566,7 +3566,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_3",
+     "run_id": "sonnet/G_홍보물_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -3596,7 +3596,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_4",
+     "run_id": "sonnet/G_홍보물_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -3626,7 +3626,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_5_rev",
+     "run_id": "sonnet/G_홍보물_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -3656,7 +3656,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_6_rev",
+     "run_id": "sonnet/G_홍보물_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -3686,7 +3686,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_7_rev",
+     "run_id": "sonnet/G_홍보물_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -3716,7 +3716,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_8_rev",
+     "run_id": "sonnet/G_홍보물_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -3746,7 +3746,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_9_rev",
+     "run_id": "sonnet/G_홍보물_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -3776,7 +3776,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_0",
+     "run_id": "gemini/G_홍보물_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -3806,7 +3806,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_1",
+     "run_id": "gemini/G_홍보물_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -3836,7 +3836,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_5_rev",
+     "run_id": "gemini/G_홍보물_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -3866,7 +3866,7 @@
      "simulated": false
     },
     {
-     "run_id": "G_홍보물_6_rev",
+     "run_id": "gemini/G_홍보물_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -3897,10 +3897,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "G_홍보물_0",
-    "sonnet_rev": "G_홍보물_5_rev",
-    "gemini_fwd": "G_홍보물_0",
-    "gemini_rev": "G_홍보물_6_rev"
+    "sonnet_fwd": "sonnet/G_홍보물_0",
+    "sonnet_rev": "sonnet/G_홍보물_5_rev",
+    "gemini_fwd": "gemini/G_홍보물_0",
+    "gemini_rev": "gemini/G_홍보물_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -3913,31 +3913,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -4031,7 +4031,7 @@
    },
    "runs": [
     {
-     "run_id": "H_참가보고서_0",
+     "run_id": "sonnet/H_참가보고서_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -4061,7 +4061,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_1",
+     "run_id": "sonnet/H_참가보고서_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -4091,7 +4091,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_2",
+     "run_id": "sonnet/H_참가보고서_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -4121,7 +4121,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_3",
+     "run_id": "sonnet/H_참가보고서_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -4151,7 +4151,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_4",
+     "run_id": "sonnet/H_참가보고서_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -4181,7 +4181,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_5_rev",
+     "run_id": "sonnet/H_참가보고서_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -4211,7 +4211,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_6_rev",
+     "run_id": "sonnet/H_참가보고서_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -4241,7 +4241,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_7_rev",
+     "run_id": "sonnet/H_참가보고서_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -4271,7 +4271,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_8_rev",
+     "run_id": "sonnet/H_참가보고서_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -4301,7 +4301,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_9_rev",
+     "run_id": "sonnet/H_참가보고서_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -4331,7 +4331,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_0",
+     "run_id": "gemini/H_참가보고서_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -4361,7 +4361,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_1",
+     "run_id": "gemini/H_참가보고서_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -4391,7 +4391,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_5_rev",
+     "run_id": "gemini/H_참가보고서_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -4421,7 +4421,7 @@
      "simulated": false
     },
     {
-     "run_id": "H_참가보고서_6_rev",
+     "run_id": "gemini/H_참가보고서_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -4452,10 +4452,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "H_참가보고서_2",
-    "sonnet_rev": "H_참가보고서_9_rev",
-    "gemini_fwd": "H_참가보고서_0",
-    "gemini_rev": "H_참가보고서_6_rev"
+    "sonnet_fwd": "sonnet/H_참가보고서_2",
+    "sonnet_rev": "sonnet/H_참가보고서_9_rev",
+    "gemini_fwd": "gemini/H_참가보고서_0",
+    "gemini_rev": "gemini/H_참가보고서_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -4468,31 +4468,31 @@
     "prob": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.0,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 0/15"
     }
    },
@@ -4586,7 +4586,7 @@
    },
    "runs": [
     {
-     "run_id": "I_QA챗봇_0",
+     "run_id": "sonnet/I_QA챗봇_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -4616,7 +4616,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_1",
+     "run_id": "sonnet/I_QA챗봇_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -4646,7 +4646,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_2",
+     "run_id": "sonnet/I_QA챗봇_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -4676,7 +4676,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_3",
+     "run_id": "sonnet/I_QA챗봇_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -4706,7 +4706,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_4",
+     "run_id": "sonnet/I_QA챗봇_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -4736,7 +4736,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_5_rev",
+     "run_id": "sonnet/I_QA챗봇_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -4766,7 +4766,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_6_rev",
+     "run_id": "sonnet/I_QA챗봇_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -4796,7 +4796,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_7_rev",
+     "run_id": "sonnet/I_QA챗봇_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -4826,7 +4826,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_8_rev",
+     "run_id": "sonnet/I_QA챗봇_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -4856,7 +4856,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_9_rev",
+     "run_id": "sonnet/I_QA챗봇_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -4886,7 +4886,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_0",
+     "run_id": "gemini/I_QA챗봇_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -4916,7 +4916,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_1",
+     "run_id": "gemini/I_QA챗봇_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -4946,7 +4946,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_5_rev",
+     "run_id": "gemini/I_QA챗봇_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -4976,7 +4976,7 @@
      "simulated": false
     },
     {
-     "run_id": "I_QA챗봇_6_rev",
+     "run_id": "gemini/I_QA챗봇_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -5007,10 +5007,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "I_QA챗봇_3",
-    "sonnet_rev": "I_QA챗봇_9_rev",
-    "gemini_fwd": "I_QA챗봇_0",
-    "gemini_rev": "I_QA챗봇_6_rev"
+    "sonnet_fwd": "sonnet/I_QA챗봇_3",
+    "sonnet_rev": "sonnet/I_QA챗봇_9_rev",
+    "gemini_fwd": "gemini/I_QA챗봇_0",
+    "gemini_rev": "gemini/I_QA챗봇_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -5023,31 +5023,31 @@
     "prob": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 5/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -5141,7 +5141,7 @@
    },
    "runs": [
     {
-     "run_id": "J_일정조율_0",
+     "run_id": "sonnet/J_일정조율_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -5171,7 +5171,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_1",
+     "run_id": "sonnet/J_일정조율_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -5201,7 +5201,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_2",
+     "run_id": "sonnet/J_일정조율_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -5231,7 +5231,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_3",
+     "run_id": "sonnet/J_일정조율_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -5261,7 +5261,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_4",
+     "run_id": "sonnet/J_일정조율_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -5291,7 +5291,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_5_rev",
+     "run_id": "sonnet/J_일정조율_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -5321,7 +5321,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_6_rev",
+     "run_id": "sonnet/J_일정조율_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -5351,7 +5351,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_7_rev",
+     "run_id": "sonnet/J_일정조율_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -5381,7 +5381,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_8_rev",
+     "run_id": "sonnet/J_일정조율_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -5411,7 +5411,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_9_rev",
+     "run_id": "sonnet/J_일정조율_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -5441,7 +5441,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_0",
+     "run_id": "gemini/J_일정조율_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -5471,7 +5471,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_1",
+     "run_id": "gemini/J_일정조율_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -5501,7 +5501,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_5_rev",
+     "run_id": "gemini/J_일정조율_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -5531,7 +5531,7 @@
      "simulated": false
     },
     {
-     "run_id": "J_일정조율_6_rev",
+     "run_id": "gemini/J_일정조율_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -5562,10 +5562,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "J_일정조율_0",
-    "sonnet_rev": "J_일정조율_5_rev",
-    "gemini_fwd": "J_일정조율_0",
-    "gemini_rev": "J_일정조율_5_rev"
+    "sonnet_fwd": "sonnet/J_일정조율_0",
+    "sonnet_rev": "sonnet/J_일정조율_5_rev",
+    "gemini_fwd": "gemini/J_일정조율_0",
+    "gemini_rev": "gemini/J_일정조율_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -5578,31 +5578,31 @@
     "prob": {
      "verdict": "weak",
      "gap": 0.16,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 4/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -5698,7 +5698,7 @@
    },
    "runs": [
     {
-     "run_id": "K_데이터설명서정리_0",
+     "run_id": "sonnet/K_데이터설명서정리_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -5728,7 +5728,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_1",
+     "run_id": "sonnet/K_데이터설명서정리_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -5758,7 +5758,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_2",
+     "run_id": "sonnet/K_데이터설명서정리_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -5788,7 +5788,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_3",
+     "run_id": "sonnet/K_데이터설명서정리_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -5818,7 +5818,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_4",
+     "run_id": "sonnet/K_데이터설명서정리_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -5848,7 +5848,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_5_rev",
+     "run_id": "sonnet/K_데이터설명서정리_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -5878,7 +5878,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_6_rev",
+     "run_id": "sonnet/K_데이터설명서정리_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -5908,7 +5908,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_7_rev",
+     "run_id": "sonnet/K_데이터설명서정리_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -5938,7 +5938,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_8_rev",
+     "run_id": "sonnet/K_데이터설명서정리_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -5968,7 +5968,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_9_rev",
+     "run_id": "sonnet/K_데이터설명서정리_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -5998,7 +5998,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_0",
+     "run_id": "gemini/K_데이터설명서정리_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -6028,7 +6028,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_1",
+     "run_id": "gemini/K_데이터설명서정리_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -6058,7 +6058,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_5_rev",
+     "run_id": "gemini/K_데이터설명서정리_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -6088,7 +6088,7 @@
      "simulated": false
     },
     {
-     "run_id": "K_데이터설명서정리_6_rev",
+     "run_id": "gemini/K_데이터설명서정리_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -6119,10 +6119,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "K_데이터설명서정리_0",
-    "sonnet_rev": "K_데이터설명서정리_9_rev",
-    "gemini_fwd": "K_데이터설명서정리_0",
-    "gemini_rev": "K_데이터설명서정리_6_rev"
+    "sonnet_fwd": "sonnet/K_데이터설명서정리_0",
+    "sonnet_rev": "sonnet/K_데이터설명서정리_9_rev",
+    "gemini_fwd": "gemini/K_데이터설명서정리_0",
+    "gemini_rev": "gemini/K_데이터설명서정리_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -6135,31 +6135,31 @@
     "prob": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -6277,7 +6277,7 @@
    },
    "runs": [
     {
-     "run_id": "L_코드리뷰도우미_0",
+     "run_id": "sonnet/L_코드리뷰도우미_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -6307,7 +6307,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_1",
+     "run_id": "sonnet/L_코드리뷰도우미_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -6337,7 +6337,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_2",
+     "run_id": "sonnet/L_코드리뷰도우미_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -6367,7 +6367,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_3",
+     "run_id": "sonnet/L_코드리뷰도우미_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -6397,7 +6397,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_4",
+     "run_id": "sonnet/L_코드리뷰도우미_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -6427,7 +6427,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_5_rev",
+     "run_id": "sonnet/L_코드리뷰도우미_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -6457,7 +6457,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_6_rev",
+     "run_id": "sonnet/L_코드리뷰도우미_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -6487,7 +6487,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_7_rev",
+     "run_id": "sonnet/L_코드리뷰도우미_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -6517,7 +6517,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_8_rev",
+     "run_id": "sonnet/L_코드리뷰도우미_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -6547,7 +6547,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_9_rev",
+     "run_id": "sonnet/L_코드리뷰도우미_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -6577,7 +6577,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_0",
+     "run_id": "gemini/L_코드리뷰도우미_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -6607,7 +6607,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_1",
+     "run_id": "gemini/L_코드리뷰도우미_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -6637,7 +6637,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_5_rev",
+     "run_id": "gemini/L_코드리뷰도우미_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -6667,7 +6667,7 @@
      "simulated": false
     },
     {
-     "run_id": "L_코드리뷰도우미_6_rev",
+     "run_id": "gemini/L_코드리뷰도우미_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -6698,10 +6698,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "L_코드리뷰도우미_3",
-    "sonnet_rev": "L_코드리뷰도우미_6_rev",
-    "gemini_fwd": "L_코드리뷰도우미_0",
-    "gemini_rev": "L_코드리뷰도우미_6_rev"
+    "sonnet_fwd": "sonnet/L_코드리뷰도우미_3",
+    "sonnet_rev": "sonnet/L_코드리뷰도우미_6_rev",
+    "gemini_fwd": "gemini/L_코드리뷰도우미_0",
+    "gemini_rev": "gemini/L_코드리뷰도우미_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -6714,31 +6714,31 @@
     "prob": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.0,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 0/15"
     }
    },
@@ -6859,7 +6859,7 @@
    },
    "runs": [
     {
-     "run_id": "M_리더보드과적합경고_0",
+     "run_id": "sonnet/M_리더보드과적합경고_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -6889,7 +6889,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_1",
+     "run_id": "sonnet/M_리더보드과적합경고_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -6919,7 +6919,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_2",
+     "run_id": "sonnet/M_리더보드과적합경고_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -6949,7 +6949,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_3",
+     "run_id": "sonnet/M_리더보드과적합경고_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -6979,7 +6979,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_4",
+     "run_id": "sonnet/M_리더보드과적합경고_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -7009,7 +7009,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_5_rev",
+     "run_id": "sonnet/M_리더보드과적합경고_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -7039,7 +7039,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_6_rev",
+     "run_id": "sonnet/M_리더보드과적합경고_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -7069,7 +7069,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_7_rev",
+     "run_id": "sonnet/M_리더보드과적합경고_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -7099,7 +7099,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_8_rev",
+     "run_id": "sonnet/M_리더보드과적합경고_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -7129,7 +7129,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_9_rev",
+     "run_id": "sonnet/M_리더보드과적합경고_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -7159,7 +7159,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_0",
+     "run_id": "gemini/M_리더보드과적합경고_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -7189,7 +7189,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_1",
+     "run_id": "gemini/M_리더보드과적합경고_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -7219,7 +7219,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_5_rev",
+     "run_id": "gemini/M_리더보드과적합경고_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -7249,7 +7249,7 @@
      "simulated": false
     },
     {
-     "run_id": "M_리더보드과적합경고_6_rev",
+     "run_id": "gemini/M_리더보드과적합경고_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -7280,10 +7280,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "M_리더보드과적합경고_4",
-    "sonnet_rev": "M_리더보드과적합경고_7_rev",
-    "gemini_fwd": "M_리더보드과적합경고_1",
-    "gemini_rev": "M_리더보드과적합경고_5_rev"
+    "sonnet_fwd": "sonnet/M_리더보드과적합경고_4",
+    "sonnet_rev": "sonnet/M_리더보드과적합경고_7_rev",
+    "gemini_fwd": "gemini/M_리더보드과적합경고_1",
+    "gemini_rev": "gemini/M_리더보드과적합경고_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -7296,31 +7296,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "ok",
      "gap": 0.0,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 0/15"
     },
     "effect": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     }
    },
@@ -7443,7 +7443,7 @@
    },
    "runs": [
     {
-     "run_id": "N_온보딩체크리스트_0",
+     "run_id": "sonnet/N_온보딩체크리스트_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -7473,7 +7473,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_1",
+     "run_id": "sonnet/N_온보딩체크리스트_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -7503,7 +7503,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_2",
+     "run_id": "sonnet/N_온보딩체크리스트_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -7533,7 +7533,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_3",
+     "run_id": "sonnet/N_온보딩체크리스트_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -7563,7 +7563,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_4",
+     "run_id": "sonnet/N_온보딩체크리스트_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -7593,7 +7593,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_5_rev",
+     "run_id": "sonnet/N_온보딩체크리스트_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -7623,7 +7623,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_6_rev",
+     "run_id": "sonnet/N_온보딩체크리스트_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -7653,7 +7653,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_7_rev",
+     "run_id": "sonnet/N_온보딩체크리스트_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -7683,7 +7683,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_8_rev",
+     "run_id": "sonnet/N_온보딩체크리스트_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -7713,7 +7713,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_9_rev",
+     "run_id": "sonnet/N_온보딩체크리스트_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -7743,7 +7743,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_0",
+     "run_id": "gemini/N_온보딩체크리스트_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -7773,7 +7773,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_1",
+     "run_id": "gemini/N_온보딩체크리스트_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -7803,7 +7803,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_5_rev",
+     "run_id": "gemini/N_온보딩체크리스트_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -7833,7 +7833,7 @@
      "simulated": false
     },
     {
-     "run_id": "N_온보딩체크리스트_6_rev",
+     "run_id": "gemini/N_온보딩체크리스트_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -7864,10 +7864,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "N_온보딩체크리스트_3",
-    "sonnet_rev": "N_온보딩체크리스트_8_rev",
-    "gemini_fwd": "N_온보딩체크리스트_0",
-    "gemini_rev": "N_온보딩체크리스트_5_rev"
+    "sonnet_fwd": "sonnet/N_온보딩체크리스트_3",
+    "sonnet_rev": "sonnet/N_온보딩체크리스트_8_rev",
+    "gemini_fwd": "gemini/N_온보딩체크리스트_0",
+    "gemini_rev": "gemini/N_온보딩체크리스트_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -7880,31 +7880,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.15,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.0,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 0/15"
     }
    },
@@ -8023,7 +8023,7 @@
    },
    "runs": [
     {
-     "run_id": "O_재현환경점검_0",
+     "run_id": "sonnet/O_재현환경점검_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -8053,7 +8053,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_1",
+     "run_id": "sonnet/O_재현환경점검_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -8083,7 +8083,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_2",
+     "run_id": "sonnet/O_재현환경점검_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -8113,7 +8113,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_3",
+     "run_id": "sonnet/O_재현환경점검_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -8143,7 +8143,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_4",
+     "run_id": "sonnet/O_재현환경점검_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -8173,7 +8173,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_5_rev",
+     "run_id": "sonnet/O_재현환경점검_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -8203,7 +8203,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_6_rev",
+     "run_id": "sonnet/O_재현환경점검_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -8233,7 +8233,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_7_rev",
+     "run_id": "sonnet/O_재현환경점검_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -8263,7 +8263,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_8_rev",
+     "run_id": "sonnet/O_재현환경점검_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -8293,7 +8293,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_9_rev",
+     "run_id": "sonnet/O_재현환경점검_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -8323,7 +8323,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_0",
+     "run_id": "gemini/O_재현환경점검_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -8353,7 +8353,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_1",
+     "run_id": "gemini/O_재현환경점검_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -8383,7 +8383,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_5_rev",
+     "run_id": "gemini/O_재현환경점검_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -8413,7 +8413,7 @@
      "simulated": false
     },
     {
-     "run_id": "O_재현환경점검_6_rev",
+     "run_id": "gemini/O_재현환경점검_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -8444,10 +8444,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "O_재현환경점검_1",
-    "sonnet_rev": "O_재현환경점검_7_rev",
-    "gemini_fwd": "O_재현환경점검_1",
-    "gemini_rev": "O_재현환경점검_5_rev"
+    "sonnet_fwd": "sonnet/O_재현환경점검_1",
+    "sonnet_rev": "sonnet/O_재현환경점검_7_rev",
+    "gemini_fwd": "gemini/O_재현환경점검_1",
+    "gemini_rev": "gemini/O_재현환경점검_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -8460,31 +8460,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -8612,7 +8612,7 @@
    },
    "runs": [
     {
-     "run_id": "P_멘토링매칭_0",
+     "run_id": "sonnet/P_멘토링매칭_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -8642,7 +8642,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_1",
+     "run_id": "sonnet/P_멘토링매칭_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -8672,7 +8672,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_2",
+     "run_id": "sonnet/P_멘토링매칭_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -8702,7 +8702,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_3",
+     "run_id": "sonnet/P_멘토링매칭_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -8732,7 +8732,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_4",
+     "run_id": "sonnet/P_멘토링매칭_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -8762,7 +8762,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_5_rev",
+     "run_id": "sonnet/P_멘토링매칭_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -8792,7 +8792,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_6_rev",
+     "run_id": "sonnet/P_멘토링매칭_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -8822,7 +8822,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_7_rev",
+     "run_id": "sonnet/P_멘토링매칭_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -8852,7 +8852,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_8_rev",
+     "run_id": "sonnet/P_멘토링매칭_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -8882,7 +8882,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_9_rev",
+     "run_id": "sonnet/P_멘토링매칭_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -8912,7 +8912,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_0",
+     "run_id": "gemini/P_멘토링매칭_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -8942,7 +8942,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_1",
+     "run_id": "gemini/P_멘토링매칭_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -8972,7 +8972,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_5_rev",
+     "run_id": "gemini/P_멘토링매칭_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -9002,7 +9002,7 @@
      "simulated": false
     },
     {
-     "run_id": "P_멘토링매칭_6_rev",
+     "run_id": "gemini/P_멘토링매칭_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -9033,10 +9033,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "P_멘토링매칭_4",
-    "sonnet_rev": "P_멘토링매칭_6_rev",
-    "gemini_fwd": "P_멘토링매칭_0",
-    "gemini_rev": "P_멘토링매칭_6_rev"
+    "sonnet_fwd": "sonnet/P_멘토링매칭_4",
+    "sonnet_rev": "sonnet/P_멘토링매칭_6_rev",
+    "gemini_fwd": "gemini/P_멘토링매칭_0",
+    "gemini_rev": "gemini/P_멘토링매칭_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -9049,31 +9049,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "weak",
      "gap": 0.1,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -9199,7 +9199,7 @@
    },
    "runs": [
     {
-     "run_id": "Q_수상팀정산안내_0",
+     "run_id": "sonnet/Q_수상팀정산안내_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -9229,7 +9229,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_1",
+     "run_id": "sonnet/Q_수상팀정산안내_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -9259,7 +9259,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_2",
+     "run_id": "sonnet/Q_수상팀정산안내_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -9289,7 +9289,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_3",
+     "run_id": "sonnet/Q_수상팀정산안내_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -9319,7 +9319,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_4",
+     "run_id": "sonnet/Q_수상팀정산안내_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -9349,7 +9349,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_5_rev",
+     "run_id": "sonnet/Q_수상팀정산안내_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -9379,7 +9379,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_6_rev",
+     "run_id": "sonnet/Q_수상팀정산안내_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -9409,7 +9409,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_7_rev",
+     "run_id": "sonnet/Q_수상팀정산안내_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -9439,7 +9439,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_8_rev",
+     "run_id": "sonnet/Q_수상팀정산안내_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -9469,7 +9469,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_9_rev",
+     "run_id": "sonnet/Q_수상팀정산안내_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -9499,7 +9499,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_0",
+     "run_id": "gemini/Q_수상팀정산안내_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -9529,7 +9529,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_1",
+     "run_id": "gemini/Q_수상팀정산안내_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -9559,7 +9559,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_5_rev",
+     "run_id": "gemini/Q_수상팀정산안내_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -9589,7 +9589,7 @@
      "simulated": false
     },
     {
-     "run_id": "Q_수상팀정산안내_6_rev",
+     "run_id": "gemini/Q_수상팀정산안내_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -9620,10 +9620,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "Q_수상팀정산안내_1",
-    "sonnet_rev": "Q_수상팀정산안내_7_rev",
-    "gemini_fwd": "Q_수상팀정산안내_1",
-    "gemini_rev": "Q_수상팀정산안내_6_rev"
+    "sonnet_fwd": "sonnet/Q_수상팀정산안내_1",
+    "sonnet_rev": "sonnet/Q_수상팀정산안내_7_rev",
+    "gemini_fwd": "gemini/Q_수상팀정산안내_1",
+    "gemini_rev": "gemini/Q_수상팀정산안내_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -9636,31 +9636,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.0,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 0/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.2,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -9807,7 +9807,7 @@
    },
    "runs": [
     {
-     "run_id": "R_결과피드백리포트_0",
+     "run_id": "sonnet/R_결과피드백리포트_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -9837,7 +9837,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_1",
+     "run_id": "sonnet/R_결과피드백리포트_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -9867,7 +9867,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_2",
+     "run_id": "sonnet/R_결과피드백리포트_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -9897,7 +9897,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_3",
+     "run_id": "sonnet/R_결과피드백리포트_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -9927,7 +9927,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_4",
+     "run_id": "sonnet/R_결과피드백리포트_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -9957,7 +9957,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_5_rev",
+     "run_id": "sonnet/R_결과피드백리포트_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -9987,7 +9987,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_6_rev",
+     "run_id": "sonnet/R_결과피드백리포트_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -10017,7 +10017,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_7_rev",
+     "run_id": "sonnet/R_결과피드백리포트_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -10047,7 +10047,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_8_rev",
+     "run_id": "sonnet/R_결과피드백리포트_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -10077,7 +10077,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_9_rev",
+     "run_id": "sonnet/R_결과피드백리포트_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -10107,7 +10107,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_0",
+     "run_id": "gemini/R_결과피드백리포트_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -10137,7 +10137,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_1",
+     "run_id": "gemini/R_결과피드백리포트_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -10167,7 +10167,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_5_rev",
+     "run_id": "gemini/R_결과피드백리포트_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -10197,7 +10197,7 @@
      "simulated": false
     },
     {
-     "run_id": "R_결과피드백리포트_6_rev",
+     "run_id": "gemini/R_결과피드백리포트_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -10228,10 +10228,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "R_결과피드백리포트_2",
-    "sonnet_rev": "R_결과피드백리포트_5_rev",
-    "gemini_fwd": "R_결과피드백리포트_0",
-    "gemini_rev": "R_결과피드백리포트_5_rev"
+    "sonnet_fwd": "sonnet/R_결과피드백리포트_2",
+    "sonnet_rev": "sonnet/R_결과피드백리포트_5_rev",
+    "gemini_fwd": "gemini/R_결과피드백리포트_0",
+    "gemini_rev": "gemini/R_결과피드백리포트_5_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -10244,31 +10244,31 @@
     "prob": {
      "verdict": "weak",
      "gap": 0.12,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 3/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -10413,7 +10413,7 @@
    },
    "runs": [
     {
-     "run_id": "S_개인정보점검_0",
+     "run_id": "sonnet/S_개인정보점검_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -10443,7 +10443,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_1",
+     "run_id": "sonnet/S_개인정보점검_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -10473,7 +10473,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_2",
+     "run_id": "sonnet/S_개인정보점검_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -10503,7 +10503,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_3",
+     "run_id": "sonnet/S_개인정보점검_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -10533,7 +10533,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_4",
+     "run_id": "sonnet/S_개인정보점검_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -10563,7 +10563,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_5_rev",
+     "run_id": "sonnet/S_개인정보점검_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -10593,7 +10593,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_6_rev",
+     "run_id": "sonnet/S_개인정보점검_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -10623,7 +10623,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_7_rev",
+     "run_id": "sonnet/S_개인정보점검_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -10653,7 +10653,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_8_rev",
+     "run_id": "sonnet/S_개인정보점검_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -10683,7 +10683,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_9_rev",
+     "run_id": "sonnet/S_개인정보점검_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -10713,7 +10713,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_0",
+     "run_id": "gemini/S_개인정보점검_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -10743,7 +10743,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_1",
+     "run_id": "gemini/S_개인정보점검_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -10773,7 +10773,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_5_rev",
+     "run_id": "gemini/S_개인정보점검_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -10803,7 +10803,7 @@
      "simulated": false
     },
     {
-     "run_id": "S_개인정보점검_6_rev",
+     "run_id": "gemini/S_개인정보점검_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -10834,10 +10834,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "S_개인정보점검_3",
-    "sonnet_rev": "S_개인정보점검_7_rev",
-    "gemini_fwd": "S_개인정보점검_1",
-    "gemini_rev": "S_개인정보점검_6_rev"
+    "sonnet_fwd": "sonnet/S_개인정보점검_3",
+    "sonnet_rev": "sonnet/S_개인정보점검_7_rev",
+    "gemini_fwd": "gemini/S_개인정보점검_1",
+    "gemini_rev": "gemini/S_개인정보점검_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -10850,31 +10850,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "ok",
      "gap": 0.067,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/15"
     }
    },
@@ -10978,7 +10978,7 @@
    },
    "runs": [
     {
-     "run_id": "T_수상작아카이브_0",
+     "run_id": "sonnet/T_수상작아카이브_0",
      "model": "sonnet",
      "order": "fwd",
      "idx": 0,
@@ -11008,7 +11008,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_1",
+     "run_id": "sonnet/T_수상작아카이브_1",
      "model": "sonnet",
      "order": "fwd",
      "idx": 1,
@@ -11038,7 +11038,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_2",
+     "run_id": "sonnet/T_수상작아카이브_2",
      "model": "sonnet",
      "order": "fwd",
      "idx": 2,
@@ -11068,7 +11068,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_3",
+     "run_id": "sonnet/T_수상작아카이브_3",
      "model": "sonnet",
      "order": "fwd",
      "idx": 3,
@@ -11098,7 +11098,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_4",
+     "run_id": "sonnet/T_수상작아카이브_4",
      "model": "sonnet",
      "order": "fwd",
      "idx": 4,
@@ -11128,7 +11128,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_5_rev",
+     "run_id": "sonnet/T_수상작아카이브_5_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 5,
@@ -11158,7 +11158,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_6_rev",
+     "run_id": "sonnet/T_수상작아카이브_6_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 6,
@@ -11188,7 +11188,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_7_rev",
+     "run_id": "sonnet/T_수상작아카이브_7_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 7,
@@ -11218,7 +11218,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_8_rev",
+     "run_id": "sonnet/T_수상작아카이브_8_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 8,
@@ -11248,7 +11248,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_9_rev",
+     "run_id": "sonnet/T_수상작아카이브_9_rev",
      "model": "sonnet",
      "order": "rev",
      "idx": 9,
@@ -11278,7 +11278,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_0",
+     "run_id": "gemini/T_수상작아카이브_0",
      "model": "gemini",
      "order": "fwd",
      "idx": 0,
@@ -11308,7 +11308,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_1",
+     "run_id": "gemini/T_수상작아카이브_1",
      "model": "gemini",
      "order": "fwd",
      "idx": 1,
@@ -11338,7 +11338,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_5_rev",
+     "run_id": "gemini/T_수상작아카이브_5_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 5,
@@ -11368,7 +11368,7 @@
      "simulated": false
     },
     {
-     "run_id": "T_수상작아카이브_6_rev",
+     "run_id": "gemini/T_수상작아카이브_6_rev",
      "model": "gemini",
      "order": "rev",
      "idx": 6,
@@ -11399,10 +11399,10 @@
     }
    ],
    "reps": {
-    "sonnet_fwd": "T_수상작아카이브_1",
-    "sonnet_rev": "T_수상작아카이브_9_rev",
-    "gemini_fwd": "T_수상작아카이브_1",
-    "gemini_rev": "T_수상작아카이브_6_rev"
+    "sonnet_fwd": "sonnet/T_수상작아카이브_1",
+    "sonnet_rev": "sonnet/T_수상작아카이브_9_rev",
+    "gemini_fwd": "gemini/T_수상작아카이브_1",
+    "gemini_rev": "gemini/T_수상작아카이브_6_rev"
    },
    "repPool": {
     "sonnet_fwd": 5,
@@ -11415,31 +11415,31 @@
     "prob": {
      "verdict": "ok",
      "gap": 0.08,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/25"
     },
     "sol": {
      "verdict": "ok",
      "gap": 0.04,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/25"
     },
     "ux": {
      "verdict": "ok",
      "gap": 0.05,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 1/20"
     },
     "impl": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     },
     "effect": {
      "verdict": "weak",
      "gap": 0.133,
-     "simulated": true,
+     "simulated": false,
      "basis": "대표 4회 점수 폭 2/15"
     }
    },

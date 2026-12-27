@@ -10,7 +10,8 @@
     return s[Math.floor((s.length - 1) / 2)];
   };
   L.repRun = function (c, cond) {
-    return c.runs.filter(function (r) { return r.run_id === c.reps[cond]; })[0];
+    // 회차 번호만 보지 않고 모델 · 순서까지 맞는지 본다(두 모델의 결과 파일 이름이 같아 다른 모델의 점수가 들어간 적이 있다).
+    return c.runs.filter(function (r) { return r.run_id === c.reps[cond] && r.model + "_" + r.order === cond; })[0];
   };
   // 이 건에 결과가 있는 조건만 남긴다(Gemini 결과 대기 건은 2개).
   L.condsOf = function (c, conds) {
@@ -72,7 +73,10 @@
   L.hasUnsupported = function (c) {
     return Object.keys(c.judge).some(function (k) { return c.judge[k].verdict === "no"; });
   };
-  L.buildPlan = function (cases, K, conds) {
+  // out: 실격으로 심사에서 뺀 건. 두 사람 검토 자리가 비면 상한에서 밀린 건을 순서대로 올린다.
+  // 이미 나눈 배정은 옮기지 않고 심사위원만 한 명 더한다.
+  L.buildPlan = function (cases, K, conds, out) {
+    out = out || [];
     var cap = L.capacity(cases.length);
     conds = L.activeConds(cases, conds);
     var ranks = L.ranksByCond(cases, conds);
@@ -98,7 +102,12 @@
       if (x.tier === "double") x.judges = ["A", "B"];
       else { x.judges = [alt % 2 === 0 ? "A" : "B"]; alt++; }
     });
-    return { K: K, cap: cap, conds: conds, info: info, overflow: cand.slice(cap.first).map(function (c) { return c.id; }) };
+    var over = cand.slice(cap.first).map(function (c) { return c.id; });
+    var free = cand.slice(0, cap.first).filter(function (c) { return out.indexOf(c.id) >= 0; }).length;
+    over = over.filter(function (id) { return out.indexOf(id) < 0; });
+    var promoted = over.slice(0, free);
+    promoted.forEach(function (id) { info[id].tier = "double"; info[id].judges = ["A", "B"]; });
+    return { K: K, cap: cap, conds: conds, info: info, promoted: promoted, overflow: over.slice(free) };
   };
   // 심사위원 한 명에게 배정된 건(처음 배정 + 재계산으로 더한 건). 순서 없음(건 글자순).
   L.assignedIds = function (cases, plan, judge, added) {
@@ -179,7 +188,7 @@
 
   /* ---- 재계산(한 번) ---- */
   // reviews: {caseId: {A: 합계, B: 합계}} (저장된 현재 점수).
-  // 한 사람 검토 건은 그 사람이 저장해야 하고, 두 사람 검토 건은 적어도 한 사람이 저장해야 합산 점수를 낼 수 있다.
+  // 배정된 사람이 모두 저장해야 합산한다(두 사람 검토 건은 두 사람 모두).
   // 숨은 글자 판단으로 배정이 보류된 건(held)은 심사위원이 볼 수 없으므로 이 조건에서 뺀다.
   L.singleDone = function (cases, plan, reviews, held) {
     held = held || [];
@@ -187,7 +196,7 @@
       if (held.indexOf(c.id) >= 0) return true;
       var js = plan.info[c.id].judges, rv = reviews[c.id] || {};
       var saved = js.filter(function (j) { return typeof rv[j] === "number"; }).length;
-      return js.length === 1 ? saved === 1 : saved >= 1;
+      return saved === js.length;
     });
   };
   // 재계산은 한 번만: 이미 했으면 거짓. 숨은 글자 판단이 모두 끝나야 하고, 실격 건만 빼고 본다.

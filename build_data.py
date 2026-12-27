@@ -69,7 +69,7 @@ def parse_run(path, model):
         items[k] = {"score": sc, "quote": it["quote"]}
     assert set(items) == set(MAXP), path.name
     return cid, {
-        "run_id": path.stem, "model": model, "order": "rev" if rev else "fwd", "idx": idx,
+        "run_id": f"{model}/{path.stem}", "model": model, "order": "rev" if rev else "fwd", "idx": idx,
         "total": sum(v["score"] for v in items.values()), "items": items, "simulated": False,
     }
 
@@ -81,15 +81,15 @@ def pick_median(runs):
 
 
 def judge_items(reps, active):
-    """근거 판정(가상): 실제 교차 판정은 돌리지 않았다. 계산에 쓰는 대표 회차(모든 건에 결과가 있는 조건만)의 항목 점수 폭 ÷ 만점으로 정한다.
-    0.10 미만 뒷받침함 · 0.10 이상 약함 · 0.25 이상 뒷받침 못 함."""
+    """LLM 점수 폭(항목별): 계산에 쓰는 대표 회차(모든 건에 결과가 있는 조건만)의 항목 점수 폭 ÷ 만점으로 정한다.
+    0.10 미만 작음(ok) · 0.10 이상 보통(weak) · 0.25 이상 큼(no). 두 모델의 교차 판정이 아니다."""
     out = {}
     for k in MAXP:
         v = [reps[c]["items"][k]["score"] for c in active]
         w = max(v) - min(v)
         gap = w / MAXP[k]
         verdict = "no" if gap >= GAP_NO else ("weak" if gap >= GAP_WEAK else "ok")
-        out[k] = {"verdict": verdict, "gap": round(gap, 3), "simulated": True,
+        out[k] = {"verdict": verdict, "gap": round(gap, 3), "simulated": False,
                   "basis": f"대표 {len(v)}회 점수 폭 {w}/{MAXP[k]}"}
     return out
 
